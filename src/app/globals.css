@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===== Tokens do Group Design System (Indra Group / Minsait) =====
+   As variáveis do shadcn (--primary, --border…) apontam para estes tokens.
+   Use as classes semânticas do shadcn (bg-primary, text-muted-foreground…) e,
+   quando precisar de uma cor específica da marca, os tokens (bg-ceramica, text-laranja-400…). */
+@theme {
+  --color-azul-escuro: #002532;
+  --color-azul: #004254;
+  --color-azul-claro: #e2ecee;
+  --color-ceramica: #e3e2da;
+  --color-aco: #aaaa9f;
+  --color-aco-escuro: #646459;
+  --color-palido: #fafaf7;
+
+  --color-verde-50: #dcf5da;
+  --color-verde-100: #a9e8a7;
+  --color-verde-300: #44b757;
+  --color-verde-400: #246b4e;
+  --color-verde-500: #0a382a;
+
+  --color-laranja-50: #ffe2cf;
+  --color-laranja-100: #ffa96e;
+  --color-laranja-200: #fc8535;
+  --color-laranja-300: #e56813;
+  --color-laranja-400: #b54c04;
+  --color-laranja-500: #84270b;
+
+  --color-violeta-50: #ebe6fd;
+  --color-violeta-100: #c0b3f8;
+  --color-violeta-300: #8661f5;
+  --color-violeta-400: #534199;
+  --color-violeta-500: #0f0f6b;
+
+  --color-cinza-200: #bcbbb5;
+  --color-cinza-400: #74746d;
+  --color-cinza-500: #565652;
+
+  --shadow-suave: 0 1px 2px rgba(0, 37, 50, 0.08);
+  --shadow-media: 0 4px 12px rgba(0, 37, 50, 0.1);
+  --shadow-forte: 0 12px 32px rgba(0, 37, 50, 0.14);
+
+  --radius-cartao: 16px;
+  --radius-painel: 20px;
+
+  --breakpoint-compacto: 60rem; /* 960px: abaixo disso a barra lateral vira topo */
+  --breakpoint-amplo: 68.75rem; /* 1100px */
+}
+
+@theme inline {
+  --font-sans: var(--fonte-manrope), -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--fonte-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f1f0ea;
+  --foreground: #002532;
+  --card: #ffffff;
+  --card-foreground: #002532;
+  --popover: #ffffff;
+  --popover-foreground: #002532;
+  --primary: #004254;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e2da;
+  --secondary-foreground: #002532;
+  --muted: #f1f0ea;
+  --muted-foreground: #646459;
+  --accent: #e2ecee;
+  --accent-foreground: #002532;
+  --destructive: #84270b;
+  --border: #e3e2da;
+  --input: #bcbbb5;
+  --ring: #8661f5;
+  --chart-1: #004254;
+  --chart-2: #534199;
+  --chart-3: #b54c04;
+  --chart-4: #246b4e;
+  --chart-5: #565652;
+  --radius: 0.625rem;
+  --sidebar: #002532;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #004254;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #8661f5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-sm leading-normal antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3, h4 {
+    @apply leading-tight font-bold;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Cantos chanfrados da marca */
+@utility chanfro-p {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+@utility chanfro-g {
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+/* Encontro realizado sem presença registrada */
+@utility listrado-alerta {
+  background: repeating-linear-gradient(45deg, var(--color-laranja-100) 0 3px, #fff 3px 6px);
+  outline: 1px solid var(--color-laranja-300);
+  outline-offset: -1px;
+}
+/* Encontro futuro */
+@utility tracejado-futuro {
+  background: transparent;
+  outline: 1.5px dashed var(--color-cinza-200);
+  outline-offset: -1.5px;
+}

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Hub · Apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens do Group Design System (Indra / Minsait) ===== */
+:root{
+  --azul-escuro:#002532;--azul:#004254;--azul-claro:#e2ecee;--ceramica:#e3e2da;--aco:#aaaa9f;--aco-escuro:#646459;
+  --verde-50:#dcf5da;--verde-100:#a9e8a7;--verde-300:#44b757;--verde-400:#246b4e;--verde-500:#0a382a;
+  --laranja-50:#ffe2cf;--laranja-100:#ffa96e;--laranja-200:#fc8535;--laranja-300:#e56813;--laranja-400:#b54c04;--laranja-500:#84270b;
+  --violeta-50:#ebe6fd;--violeta-100:#c0b3f8;--violeta-300:#8661f5;--violeta-400:#534199;--violeta-500:#0f0f6b;
+  --cinza-200:#bcbbb5;--cinza-400:#74746d;--cinza-500:#565652;
+  --fundo:#f1f0ea;--superficie:#fff;--linha:#e3e2da;--texto:#002532;--suave:#646459;
+  --sombra-p:0 1px 2px rgba(0,37,50,.08);--sombra-m:0 6px 18px rgba(0,37,50,.10);--sombra-g:0 18px 48px rgba(0,37,50,.18);
+  --fonte:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.6 var(--fonte);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+code,.mono{font-family:var(--mono);font-size:.88em}
+:focus-visible{outline:2px solid var(--violeta-300);outline-offset:3px}
+.chanfro{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+/* ===== Barra superior ===== */
+.topo{position:sticky;top:0;z-index:50;background:rgba(241,240,234,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,37,50,.06)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.marca i{width:34px;height:34px;display:grid;place-items:center;background:var(--azul-escuro);color:#fff;font-style:normal;font-size:13px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.alternador{margin-left:auto;display:flex;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:4px;box-shadow:var(--sombra-p);position:relative}
+.alternador button{position:relative;z-index:1;border:0;background:transparent;font:700 14px var(--fonte);color:var(--suave);padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .3s}
+.alternador button[aria-selected=true]{color:#fff}
+.alternador .pilula{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--azul-escuro);transition:transform .45s var(--ease),width .45s var(--ease)}
+@media (max-width:640px){.marca span{display:none}.alternador button{padding:8px 12px;font-size:13px}}
+
+/* ===== Hero 3D ===== */
+.hero{position:relative;background:radial-gradient(1200px 600px at 75% 20%,#0b4a5e 0%,var(--azul-escuro) 55%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:560px;padding-top:56px;padding-bottom:56px}
+.hero .olho{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+.hero .olho::before{content:"";width:22px;height:2px;background:var(--laranja-200)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--verde-100),var(--violeta-100));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#d3dde0;max-width:560px}
+.hero .acoes{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.botao{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:700 15px var(--fonte);cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.botao:hover{transform:translateY(-2px)}
+.botao.claro{background:#fff;color:var(--azul-escuro);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.botao.vidro{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.grade-fundo{position:absolute;inset:-50% -20% auto;height:200%;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;transform:perspective(700px) rotateX(62deg) translateY(-8%);transform-origin:top;animation:grade 18s linear infinite;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 40%,transparent 90%)}
+@keyframes grade{to{background-position:0 56px,56px 0}}
+
+/* cena isométrica: pilha de camadas do sistema */
+.cena{height:440px;perspective:1400px;display:grid;place-items:center}
+.pilha{position:relative;width:300px;height:300px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);animation:girar 22s ease-in-out infinite alternate}
+@keyframes girar{0%{transform:rotateX(58deg) rotateZ(-48deg)}100%{transform:rotateX(52deg) rotateZ(-22deg)}}
+.placa{position:absolute;inset:0;border-radius:26px;transform-style:preserve-3d;display:flex;align-items:flex-end;padding:18px 20px;font-weight:800;font-size:15px;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 60px rgba(0,0,0,.35);animation:flutuar 6s ease-in-out infinite;backdrop-filter:blur(2px)}
+.placa small{display:block;font-weight:600;font-size:11px;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.placa .pontos{position:absolute;top:18px;right:18px;display:grid;grid-template-columns:repeat(4,10px);gap:6px}
+.placa .pontos b{width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,.55)}
+.placa:nth-child(1){background:linear-gradient(135deg,rgba(0,66,84,.95),rgba(0,37,50,.95));--z:0px}
+.placa:nth-child(2){background:linear-gradient(135deg,rgba(83,65,153,.88),rgba(15,15,107,.8));--z:70px;animation-delay:-1.5s}
+.placa:nth-child(3){background:linear-gradient(135deg,rgba(181,76,4,.85),rgba(132,39,11,.8));--z:140px;animation-delay:-3s}
+.placa:nth-child(4){background:linear-gradient(135deg,rgba(36,107,78,.88),rgba(10,56,42,.85));--z:210px;animation-delay:-4.5s}
+@keyframes flutuar{0%,100%{transform:translateZ(var(--z))}50%{transform:translateZ(calc(var(--z) + 14px))}}
+.hero:hover .placa:nth-child(2){--z:95px}.hero:hover .placa:nth-child(3){--z:190px}.hero:hover .placa:nth-child(4){--z:285px}
+.orbita{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--laranja-200);box-shadow:0 0 18px var(--laranja-200);animation:orbita 9s linear infinite;offset-path:path("M 0 0 C 200 -120 420 120 260 260 C 120 380 -140 220 0 0");}
+@keyframes orbita{to{offset-distance:100%}}
+.hero .acoes{position:relative;z-index:2}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}.cena{height:360px;margin-top:56px}.pilha{width:200px;height:200px}}
+
+/* ===== Seções ===== */
+.parte[hidden]{display:none}
+section.bloco{padding:88px 0}
+section.bloco.alt{background:#fff}
+.cabeca{max-width:760px;margin-bottom:44px}
+.cabeca .num{font:700 13px var(--mono);color:var(--laranja-400);letter-spacing:.08em}
+.cabeca h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 12px}
+.cabeca p{color:var(--suave);font-size:17px}
+.revelar{opacity:0;transform:translateY(28px) rotateX(8deg);transform-origin:top;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.revelar.visivel{opacity:1;transform:none}
+
+/* Linha do tempo das etapas */
+.etapas{position:relative;display:grid;gap:26px}
+.etapas::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--azul),var(--violeta-300),var(--laranja-300),var(--verde-300))}
+.etapa{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;align-items:start}
+.etapa .bolha{position:relative;z-index:1;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font:800 22px var(--fonte);color:#fff;background:var(--c);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 45%,transparent);transform:rotate(-6deg)}
+.cartao3d{perspective:1000px}
+.cartao3d>.face{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:var(--sombra-m);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease),box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.cartao3d:hover>.face{box-shadow:var(--sombra-g)}
+.etapa h3{font-size:21px;margin-bottom:6px}
+.etapa .faz{color:var(--suave)}
+.etapa .detalhes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.etapa .detalhes div{background:var(--fundo);border-radius:12px;padding:12px 14px;font-size:14px}
+.etapa .detalhes b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+@media (max-width:760px){.etapa{grid-template-columns:44px minmax(0,1fr);gap:14px}.etapa .bolha{width:44px;height:44px;font-size:17px;border-radius:13px}.etapas::before{left:21px}.etapa .detalhes{grid-template-columns:1fr}}
+
+/* Carrossel 3D dos tipos de evento */
+.palco{position:relative;height:440px;perspective:1300px;display:grid;place-items:center;margin-top:10px}
+.anel{position:relative;width:260px;height:320px;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.tipo{position:absolute;inset:0;border-radius:22px;padding:24px;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 24px 50px rgba(0,37,50,.25);backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;transform:rotateY(var(--a)) translateZ(var(--r,330px))}
+.tipo .rot{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.tipo h3{font-size:28px}
+.tipo p{font-size:14.5px;opacity:.92}
+.tipo ul{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+.tipo li{display:flex;gap:8px;align-items:center}
+.tipo li::before{content:"";width:6px;height:6px;border-radius:2px;background:#fff;opacity:.8}
+.controles{display:flex;justify-content:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.controles button{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:8px 14px;font:700 13px var(--fonte);cursor:pointer;color:var(--texto);transition:all .2s}
+.controles button[aria-pressed=true]{background:var(--azul-escuro);color:#fff;border-color:var(--azul-escuro)}
+@media (max-width:640px){.palco{height:380px}.anel{width:220px;height:300px}.tipo{--r:250px!important;padding:20px}.tipo h3{font-size:24px}}
+
+/* Simulador de presença */
+.simulador{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.painel{background:var(--azul-escuro);color:#fff;border-radius:24px;padding:30px;box-shadow:var(--sombra-g)}
+.painel label{font-weight:700;font-size:14px;color:var(--aco)}
+.painel input[type=range]{width:100%;accent-color:var(--laranja-200);margin:14px 0 6px;height:28px}
+.trilho{position:relative;height:18px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:18px}
+.trilho i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--verde-300),var(--verde-100));border-radius:999px;transition:width .35s var(--ease),background .3s}
+.trilho em{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff}
+.legenda-trilho{display:flex;justify-content:space-between;font-size:12px;color:var(--aco);margin-top:6px}
+.veredito{display:flex;align-items:center;gap:16px;margin-top:22px}
+.chip{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;transition:all .35s var(--ease)}
+.chip.P{background:var(--verde-100);color:var(--verde-500);transform:rotate(-4deg) scale(1.05)}
+.chip.H{background:var(--laranja-50);color:var(--laranja-500)}
+.chip.A{background:var(--ceramica);color:var(--cinza-500)}
+.veredito b{font-size:20px;display:block}
+.veredito span{color:#c9d4d7;font-size:14px}
+.cartoes-p{display:grid;gap:12px}
+.cp{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--sombra-p)}
+.cp .chip{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none;transform:none}
+.cp .chip.F{background:transparent;outline:2px dashed var(--cinza-200);outline-offset:-2px;color:var(--cinza-400);font-size:14px}
+.cp p{font-size:14.5px;color:var(--suave)}
+.cp b{color:var(--texto)}
+@media (max-width:860px){.simulador{grid-template-columns:1fr}}
+
+/* Status, indicadores, glossário */
+.grade{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:620px){.g4,.g2{grid-template-columns:1fr}}
+.selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.s-ok{background:var(--verde-50);color:var(--verde-500)}.s-al{background:var(--laranja-50);color:var(--laranja-500)}.s-in{background:var(--violeta-50);color:var(--violeta-500)}.s-ne{background:var(--ceramica);color:var(--cinza-500)}.s-tr{border:1px dashed var(--cinza-200);color:var(--suave)}.s-rp{background:#f6dcd3;color:var(--laranja-500)}
+.status{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sombra-p);display:flex;flex-direction:column;gap:8px}
+.status p{font-size:14.5px;color:var(--suave)}
+.kpi{position:relative;padding:26px;min-height:220px;display:flex;flex-direction:column;gap:8px;background:#fff;filter:drop-shadow(0 8px 18px rgba(0,37,50,.1));transition:transform .3s var(--ease)}
+.kpi:hover{transform:translateY(-6px) rotateX(4deg)}
+.kpi.escuro{background:var(--azul-escuro);color:#fff}
+.kpi .valor{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.kpi .rot{font-size:13px;font-weight:700;color:var(--suave)}
+.kpi.escuro .rot,.kpi.escuro p{color:#c9d4d7}
+.kpi p{font-size:14.5px;color:var(--suave)}
+.kpi .ex{margin-top:auto;font-size:13px;background:var(--fundo);border-radius:10px;padding:10px 12px;color:var(--texto)}
+.kpi.escuro .ex{background:rgba(255,255,255,.08);color:#fff}
+.resultado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.res{perspective:900px;height:230px}
+.res .giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease);cursor:pointer}
+.res:hover .giro,.res:focus-within .giro,.res.virado .giro{transform:rotateY(180deg)}
+.res .lado{position:absolute;inset:0;border-radius:20px;padding:24px;backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.res .frente{color:#fff;align-items:flex-start}
+.res .frente h3{font-size:30px}
+.res .frente small{opacity:.8;font-weight:600}
+.res .verso{background:#fff;transform:rotateY(180deg);box-shadow:var(--sombra-m);font-size:15px;color:var(--suave)}
+.res .verso b{color:var(--texto)}
+@media (max-width:760px){.resultado{grid-template-columns:1fr}}
+.glossario dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0}
+.glossario div{border-bottom:1px solid var(--linha);padding:12px 0}
+.glossario dt{font-weight:800}
+.glossario dd{margin:2px 0 0;color:var(--suave);font-size:15px}
+@media (max-width:700px){.glossario dl{grid-template-columns:1fr}}
+
+/* ===== Parte técnica ===== */
+.tec{background:#0a1d24;color:#e6eef0}
+.tec section.bloco.alt{background:#0d2630}
+.tec .cabeca p{color:#9fb2b8}
+.tec .cabeca .num{color:var(--laranja-200)}
+.camadas{position:relative;height:560px;perspective:1600px;display:grid;place-items:center;margin-top:70px}
+.torre{position:relative;width:min(560px,88vw);height:300px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-30deg);transition:transform 1s var(--ease)}
+.camadas:hover .torre{transform:rotateX(55deg) rotateZ(-22deg)}
+.camada{position:absolute;inset:0;border-radius:22px;border:1px solid rgba(255,255,255,.22);padding:18px 22px;display:flex;flex-direction:column;justify-content:flex-end;transform:translateZ(calc(var(--i) * 58px));transition:transform .7s var(--ease);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 85%,transparent),color-mix(in srgb,var(--c) 45%,#000));box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.camadas:hover .camada{transform:translateZ(calc(var(--i) * 92px))}
+.camada b{font-size:16px}
+.camada span{font-size:12px;opacity:.85;font-family:var(--mono)}
+.legenda-camadas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:6px}
+.legenda-camadas div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;font-size:14px;color:#b9c8cd}
+.legenda-camadas b{display:block;color:#fff;margin-bottom:4px}
+.legenda-camadas i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+@media (max-width:900px){.legenda-camadas{grid-template-columns:1fr 1fr}.camadas{height:440px;margin-top:40px}.torre{height:220px}}
+@media (max-width:560px){.legenda-camadas{grid-template-columns:1fr}}
+.fluxos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:900px){.fluxos{grid-template-columns:1fr}}
+.fluxo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px}
+.fluxo h3{font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.fluxo h3 .selo{font-size:11px}
+.passos{display:grid;gap:10px;counter-reset:p}
+.passo{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:14px;background:rgba(255,255,255,.03)}
+.passo::before{counter-increment:p;content:counter(p);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--c,#004254);color:#fff}
+.passo b{color:#fff}
+.passo p{font-size:14px;color:#a9bbc0}
+.passo code{color:var(--laranja-100)}
+.passo.ativo{background:rgba(252,133,53,.12);box-shadow:inset 0 0 0 1px rgba(252,133,53,.45)}
+.pacote{position:absolute;right:14px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--laranja-200);box-shadow:0 0 14px var(--laranja-200);opacity:0}
+.passo.ativo .pacote{opacity:1;animation:pulso 1s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.6)}}
+pre.arvore{margin:0;background:#06151a;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;overflow:auto;font:13.5px/1.75 var(--mono);color:#cfe0e4}
+pre.arvore .d{color:var(--verde-100)}pre.arvore .c{color:#6f8a91}
+.tabelas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.tabelas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tabelas{grid-template-columns:1fr}}
+.tabela{background:#0f2c36;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+.tabela:hover{transform:translateY(-4px);border-color:rgba(252,133,53,.5)}
+.tabela h4{background:var(--c,#004254);color:#fff;padding:10px 14px;font-size:14px;font-family:var(--mono);font-weight:500}
+.tabela ul{list-style:none;margin:0;padding:10px 14px;font:12.5px/1.8 var(--mono);color:#b5c7cc}
+.tabela li .k{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:6px;background:rgba(255,255,255,.1);color:#fff}
+.tabela li .k.fk{background:rgba(134,97,245,.35)}
+.tabela li .k.n{background:rgba(252,133,53,.35)}
+.relacoes{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.relacoes span{font:12.5px var(--mono);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;color:#cfe0e4}
+.formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.formulas{grid-template-columns:1fr}}
+.formula{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 20px}
+.formula h4{font-size:16px;margin-bottom:8px;color:#fff}
+.formula .eq{font:14px/1.6 var(--mono);color:var(--verde-100);background:#06151a;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+.formula p{font-size:14px;color:#a9bbc0}
+.formula code{color:var(--laranja-100)}
+.cmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.cmds{grid-template-columns:1fr}}
+.cmd{background:#06151a;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
+.cmd code{color:var(--verde-100);font-size:14px}
+.cmd p{font-size:13.5px;color:#a9bbc0;margin-top:4px}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;animation:surgir .6s var(--ease) both;animation-delay:calc(var(--d) * 70ms)}
+.stack span small{font-weight:500;color:#9fb2b8;font-family:var(--mono)}
+@keyframes surgir{from{opacity:0;transform:translateY(12px) scale(.96)}}
+
+footer{background:var(--azul-escuro);color:#c9d4d7;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revelar{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca"><i>CH</i><span>Community Hub</span></div>
+    <div class="alternador" role="tablist" aria-label="Escolha a visão">
+      <span class="pilula" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" aria-controls="parte-negocio" data-parte="negocio">Entender o sistema</button>
+      <button role="tab" aria-selected="false" aria-controls="parte-tecnica" data-parte="tecnica">Por dentro (técnico)</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================
+     PARTE 1 — NÃO TÉCNICA
+     ================================================================ -->
+<main id="parte-negocio" class="parte" role="tabpanel">
+
+  <section class="hero">
+    <div class="grade-fundo" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <div class="olho">Comunidades Infra &amp; Cloud</div>
+        <h1>Tudo o que acontece nas comunidades, <em>em um só lugar.</em></h1>
+        <p class="lead">O Community Hub organiza capacitações, jornadas, meetups, onboardings e fóruns: quem se inscreveu, quem participou de verdade, quem concluiu — e mostra os números da comunidade sem planilhas soltas.</p>
+        <div class="acoes">
+          <a class="botao claro" href="#etapas">Ver o passo a passo ↓</a>
+          <button class="botao vidro" type="button" data-ir="tecnica">Visão técnica →</button>
+        </div>
+      </div>
+      <div class="cena" aria-hidden="true">
+        <div class="pilha">
+          <div class="placa"><div><small>Base</small>Comunidade</div><div class="pontos"><b></b><b></b></div></div>
+          <div class="placa"><div><small>Organiza</small>Eventos</div><div class="pontos"><b></b><b></b><b></b></div></div>
+          <div class="placa"><div><small>Agenda</small>Encontros</div><div class="pontos"><b></b><b></b><b></b><b></b></div></div>
+          <div class="placa"><div><small>Resultado</small>Pessoas &amp; presença</div><div class="pontos"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+          <div class="orbita"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passo a passo -->
+  <section class="bloco" id="etapas">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">01 · PASSO A PASSO</div>
+        <h2>Como o sistema é usado no dia a dia</h2>
+        <p>Do cadastro do evento até a decisão de quem foi aprovado. Cada etapa diz <b>o que faz</b>, <b>quem usa</b> e <b>o que você ganha</b>.</p>
+      </div>
+      <div class="etapas" id="lista-etapas"></div>
+    </div>
+  </section>
+
+  <!-- Tipos de evento -->
+  <section class="bloco alt" id="tipos">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">02 · TIPOS DE EVENTO</div>
+        <h2>Cinco formatos, cada um com seu jeito de contar</h2>
+        <p>Gire o carrossel. Os de <b>vários encontros</b> têm inscrição e frequência; os de <b>encontro único</b> contam quem apareceu.</p>
+      </div>
+      <div class="palco revelar"><div class="anel" id="anel"></div></div>
+      <div class="controles" id="controles-tipos"></div>
+    </div>
+  </section>
+
+  <!-- Presença -->
+  <section class="bloco" id="presenca">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">03 · PRESENÇA</div>
+        <h2>Estar na sala não basta: conta quem ficou</h2>
+        <p>O relatório do Teams diz quantos minutos cada pessoa ficou. O sistema compara com a duração do encontro. Arraste e veja como é classificado.</p>
+      </div>
+      <div class="simulador revelar">
+        <div class="painel">
+          <label for="minutos">Encontro de 2h (120 min) — a pessoa ficou <b id="min-txt" style="color:#fff">100 min</b></label>
+          <input id="minutos" type="range" min="0" max="120" value="100">
+          <div class="trilho"><i id="barra"></i><em style="left:75%"></em></div>
+          <div class="legenda-trilho"><span>0%</span><span>mínimo 75%</span><span>100%</span></div>
+          <div class="veredito">
+            <div class="chip P" id="chip">P</div>
+            <div><b id="ver-tit">Presença válida</b><span id="ver-sub">Ficou 83% do encontro — conta para a frequência.</span></div>
+          </div>
+        </div>
+        <div class="cartoes-p">
+          <div class="cp"><span class="chip P">P</span><p><b>Presença</b> — ficou pelo menos 75% do encontro. É a única que conta nos números.</p></div>
+          <div class="cp"><span class="chip H">½</span><p><b>Parcial</b> — entrou, mas saiu cedo. Aparece no histórico, mas <b>não conta</b>.</p></div>
+          <div class="cp"><span class="chip A">·</span><p><b>Falta</b> — não apareceu no relatório.</p></div>
+          <div class="cp"><span class="chip F">⋯</span><p><b>Futuro</b> — o encontro ainda não aconteceu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status do participante -->
+  <section class="bloco alt" id="status">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">04 · SITUAÇÃO DE CADA PESSOA</div>
+        <h2>O sistema avisa quem precisa de atenção</h2>
+        <p>Com a presença de cada encontro, cada participante recebe uma situação. Os filtros da tela usam exatamente estas etiquetas.</p>
+      </div>
+      <div class="grade g4 revelar" id="lista-status"></div>
+    </div>
+  </section>
+
+  <!-- Indicadores -->
+  <section class="bloco" id="indicadores">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">05 · OS NÚMEROS DA COMUNIDADE</div>
+        <h2>Três cartões que resumem tudo</h2>
+        <p>Eles aparecem no topo de cada comunidade e se recalculam sozinhos a cada presença registrada.</p>
+      </div>
+      <div class="grade g3 revelar">
+        <div class="kpi escuro chanfro"><span class="rot">Eventos realizados</span><span class="valor" data-contar="6">0</span><p>Eventos que já tiveram pelo menos um encontro. Cancelados ficam de fora.</p><div class="ex">“8 cadastrados · 1 cancelado” — 6 já aconteceram.</div></div>
+        <div class="kpi chanfro"><span class="rot">Participações</span><span class="valor" data-contar="250">0</span><p>Cada presença válida conta uma vez. Mede o <b>volume</b>: a mesma pessoa em 8 encontros soma 8.</p><div class="ex">Ana foi a 8 encontros → +8 participações.</div></div>
+        <div class="kpi chanfro"><span class="rot">Pessoas únicas</span><span class="valor" data-contar="39">0</span><p>Quantas pessoas <b>diferentes</b> participaram de verdade. Mede o <b>alcance</b>: cada e-mail conta uma vez.</p><div class="ex">250 participações feitas por 39 pessoas ≈ 6 encontros cada.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultado da jornada -->
+  <section class="bloco alt" id="resultado">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">06 · JORNADA DE CERTIFICAÇÃO</div>
+        <h2>A decisão final é da coordenação</h2>
+        <p>Na jornada, a coordenação marca várias pessoas de uma vez e registra o resultado. A frequência ajuda a decidir, mas não aprova sozinha. <b>Passe o mouse (ou toque) nos cartões.</b></p>
+      </div>
+      <div class="resultado revelar">
+        <div class="res" tabindex="0"><div class="giro">
+          <div class="lado frente" style="background:linear-gradient(150deg,#246b4e,#0a382a)"><small>Resultado</small><h3>✓ Aprovado</h3><small>só para selecionados</small></div>
+          <div class="lado verso"><p><b>Concluiu a jornada.</b> Normalmente quem atingiu a frequência mínima e cumpriu os requisitos. Aparece no total de “aprovados” no topo da jornada.</p></div>
+        </div></div>
+        <div class="res" tabindex="0"><div class="giro">
+          <div class="lado frente" style="background:linear-gradient(150deg,#b54c04,#84270b)"><small>Resultado</small><h3>✕ Reprovado</h3><small>só para selecionados · pede confirmação</small></div>
+          <div class="lado verso"><p><b>Não concluiu.</b> Continua contando na participação da turma — o registro mostra que a pessoa esteve na jornada, mas não atingiu o necessário.</p></div>
+        </div></div>
+        <div class="res" tabindex="0"><div class="giro">
+          <div class="lado frente" style="background:linear-gradient(150deg,#565652,#2f2f2c)"><small>Resultado</small><h3>⇠ Desistente</h3><small>qualquer inscrito · pede confirmação</small></div>
+          <div class="lado verso"><p><b>Saiu da jornada.</b> Deixa de pesar na participação e na frequência da turma, para que os números reflitam quem realmente seguiu.</p></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glossário -->
+  <section class="bloco glossario" id="glossario">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">07 · GLOSSÁRIO</div>
+        <h2>Palavras que aparecem na tela</h2>
+      </div>
+      <dl class="revelar">
+        <div><dt>Comunidade</dt><dd>Grupo técnico (ex.: Infra, Cloud). Cada uma tem seus próprios eventos, pessoas e números.</dd></div>
+        <div><dt>Evento</dt><dd>Uma capacitação, jornada, meetup, onboarding ou fórum.</dd></div>
+        <div><dt>Encontro</dt><dd>Cada sessão de um evento, com data e horário.</dd></div>
+        <div><dt>Inscrito</dt><dd>Pessoa na lista de um evento de vários encontros.</dd></div>
+        <div><dt>Selecionado</dt><dd>Na jornada, inscrito escolhido para participar. Só os selecionados contam nos números.</dd></div>
+        <div><dt>Fora da lista</dt><dd>Apareceu no relatório de presença sem estar inscrito. Dá para inscrever com um clique.</dd></div>
+        <div><dt>Frequência</dt><dd>Em quantos dos encontros já realizados a pessoa teve presença válida.</dd></div>
+        <div><dt>Participação</dt><dd>A frequência média da turma inteira.</dd></div>
+        <div><dt>Importação</dt><dd>Trazer uma planilha (lista de inscritos ou relatório do Teams). Toda importação pode ser desfeita.</dd></div>
+        <div><dt>Backup</dt><dd>Cópia completa dos dados em um arquivo, que pode ser restaurada depois.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================================
+     PARTE 2 — TÉCNICA
+     ================================================================ -->
+<main id="parte-tecnica" class="parte tec" role="tabpanel" hidden>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T1 · ARQUITETURA</div>
+        <h2>Cinco camadas, de cima para baixo</h2>
+        <p>Passe o mouse na torre para separar as camadas. O navegador nunca fala direto com o banco: tudo passa pelo servidor Next.js e pelas regras de domínio.</p>
+      </div>
+      <div class="stack revelar" id="stack"></div>
+      <div class="camadas revelar" aria-hidden="true">
+        <div class="torre">
+          <div class="camada" style="--i:0;--c:#246b4e"><b>Banco de dados</b><span>SQLite (padrão) · Postgres</span></div>
+          <div class="camada" style="--i:1;--c:#565652"><b>Acesso a dados</b><span>Kysely · migrações · consultas</span></div>
+          <div class="camada" style="--i:2;--c:#534199"><b>Domínio</b><span>regras puras · planilhas · datas</span></div>
+          <div class="camada" style="--i:3;--c:#b54c04"><b>Servidor Next.js</b><span>Server Components · Server Actions</span></div>
+          <div class="camada" style="--i:4;--c:#004254"><b>Navegador</b><span>React 19 · shadcn/ui · Tailwind</span></div>
+        </div>
+      </div>
+      <div class="legenda-camadas revelar">
+        <div style="--c:#004254"><b><i></i>Navegador</b>Telas interativas, filtros, modais. Lê planilhas CSV/XLSX localmente.</div>
+        <div style="--c:#b54c04"><b><i></i>Servidor</b>Renderiza as páginas com dados e recebe as gravações (Server Actions).</div>
+        <div style="--c:#534199"><b><i></i>Domínio</b>Presença, frequência, status, indicadores. Mesmo código no servidor e no navegador.</div>
+        <div style="--c:#565652"><b><i></i>Acesso a dados</b>Query builder tipado; mesma query para SQLite e Postgres.</div>
+        <div style="--c:#246b4e"><b><i></i>Banco</b>Definido por <code>BANCO_URL</code>. Migrações automáticas.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco alt">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T2 · CAMINHO DOS DADOS</div>
+        <h2>Como uma tela é lida e como uma ação é gravada</h2>
+        <p>O destaque laranja percorre os passos. Leituras usam <code>Suspense</code> + esqueleto; gravações acontecem em transação e atualizam a tela automaticamente.</p>
+      </div>
+      <div class="fluxos revelar">
+        <div class="fluxo">
+          <h3>Leitura <span class="selo s-in">GET da página</span></h3>
+          <div class="passos" data-animar>
+            <div class="passo" style="--c:#004254"><div><b>Navegação</b><p>Usuário abre <code>/comunidades/[id]</code>. O esqueleto aparece na hora.</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#b54c04"><div><b>Server Component</b><p><code>await connection()</code> e <code>carregarComunidade(id)</code> dentro de <code>&lt;Suspense&gt;</code>.</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#565652"><div><b>Kysely</b><p>6 consultas em paralelo montam a comunidade inteira (pessoas, eventos, encontros, inscrições, presenças, importações).</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#534199"><div><b>Domínio</b><p>Componentes cliente calculam indicadores com <code>regras.ts</code> — sem nada pré-calculado no banco.</p></div><span class="pacote"></span></div>
+          </div>
+        </div>
+        <div class="fluxo">
+          <h3>Gravação <span class="selo s-al">Server Action</span></h3>
+          <div class="passos" data-animar>
+            <div class="passo" style="--c:#004254"><div><b>Clique</b><p>Ex.: “Aprovar” com 5 inscritos marcados → <code>definirResultadoInscricoes()</code>.</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#b54c04"><div><b>comEvento()</b><p>Abre transação, carrega evento + comunidade e valida (ex.: só selecionados podem ser aprovados).</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#246b4e"><div><b>Banco</b><p><code>UPDATE inscricoes</code> dentro da transação; erro desfaz tudo.</p></div><span class="pacote"></span></div>
+            <div class="passo" style="--c:#534199"><div><b>Revalidação</b><p><code>revalidatePath('/', 'layout')</code> → telas recarregam os dados; <code>toast</code> confirma.</p></div><span class="pacote"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T3 · MODELO DE DADOS</div>
+        <h2>Oito tabelas, com exclusão em cascata</h2>
+        <p>Colunas em <code>snake_case</code> no banco, <code>camelCase</code> no código (CamelCasePlugin). Booleanos 0/1 e datas em texto para funcionar igual nos dois bancos.</p>
+      </div>
+      <div class="tabelas revelar" id="tabelas"></div>
+      <div class="relacoes revelar">
+        <span>comunidades 1—N pessoas</span><span>comunidades 1—N eventos</span><span>eventos 1—N encontros</span>
+        <span>eventos N—N pessoas (inscricoes)</span><span>encontros N—N pessoas (presencas)</span><span>eventos 1—N importacoes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco alt">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T4 · REGRAS EM FÓRMULAS</div>
+        <h2>O que o código calcula</h2>
+        <p>Todas em <code>src/lib/dominio/regras.ts</code>, funções puras e testáveis. Percentuais vêm da tabela <code>configuracoes</code>.</p>
+      </div>
+      <div class="formulas revelar">
+        <div class="formula"><h4>Presença no encontro</h4><div class="eq">minutos ≥ duração × %presença → P<br>0 &lt; minutos &lt; limite → ½ · minutos = 0 → falta</div><p><code>classificarMinutos()</code>. Encontro conta como realizado quando <code>data+fim ≤ agora</code> no fuso configurado.</p></div>
+        <div class="formula"><h4>Base de cálculo</h4><div class="eq">série: inscritos − desistentes<br>jornada: só Selecionados − desistentes<br>único: quem aparece no relatório</div><p><code>idsContabilizados()</code>.</p></div>
+        <div class="formula"><h4>Frequência da pessoa</h4><div class="eq">freq = P ÷ encontros realizados<br>atingiu = freq ≥ %aprovação</div><p><code>estatisticasPessoa()</code>; “em andamento” se (P + futuros) ÷ total ≥ meta.</p></div>
+        <div class="formula"><h4>Participação do evento</h4><div class="eq">Σ P ÷ (base × encontros realizados)</div><p><code>estatisticasEvento()</code>; gráfico por encontro com <code>estatisticasEncontro()</code>.</p></div>
+        <div class="formula"><h4>Indicadores da comunidade</h4><div class="eq">participações = Σ P (eventos ativos) + totais manuais<br>pessoas únicas = |e-mails com P|</div><p><code>indicadoresComunidade()</code>.</p></div>
+        <div class="formula"><h4>Desfazer importação</h4><div class="eq">reverte se valor atual = valor importado<br>senão preserva (editado depois)</div><p><code>desfazerImportacao()</code> usa o JSON <code>alteracoes</code> gravado na importação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T5 · ONDE FICA CADA COISA</div>
+        <h2>Estrutura de pastas</h2>
+        <p>Código em português; arquivos do framework (<code>page.tsx</code>, <code>layout.tsx</code>) e componentes do shadcn mantêm o nome padrão.</p>
+      </div>
+<pre class="arvore revelar"><span class="d">design/</span>                     <span class="c"># HTMLs do Claude Design (referência visual)</span>
+<span class="d">docs/</span>                       <span class="c"># esta apresentação, funcionalidades/ e HISTORICO.md</span>
+<span class="d">scripts/</span>banco.ts             <span class="c"># npm run db:migrar | db:demonstracao</span>
+<span class="d">src/app/</span>                    <span class="c"># rotas: comunidades/[comunidadeId], eventos/[eventoId], api/backup</span>
+<span class="d">src/acoes/</span>                  <span class="c"># Server Actions (todas as gravações)</span>
+<span class="d">src/components/ui/</span>          <span class="c"># shadcn/ui ajustado ao design system</span>
+<span class="d">src/components/comum/</span>       <span class="c"># Janela, Campo, Kpi, Anel, ChipPresenca, useConfirmar…</span>
+<span class="d">src/components/esqueletos/</span>  <span class="c"># esqueletos de carregamento</span>
+<span class="d">src/components/</span>{eventos,detalhe,modais,layout}/
+<span class="d">src/lib/dominio/</span>            <span class="c"># tipos, regras, utilidades (datas/fuso), planilhas</span>
+<span class="d">src/lib/db/</span>                 <span class="c"># conexão, migrações, consultas, gravação, backup, demonstração</span></pre>
+    </div>
+  </section>
+
+  <section class="bloco alt">
+    <div class="wrap">
+      <div class="cabeca revelar">
+        <div class="num">T6 · OPERAÇÃO</div>
+        <h2>Comandos e configuração</h2>
+      </div>
+      <div class="cmds revelar">
+        <div class="cmd"><code>npm run dev</code><p>Servidor local em http://localhost:3000 (cria e migra o banco na primeira consulta).</p></div>
+        <div class="cmd"><code>npm run build</code><p>Build de produção — valida tipos e as regras do Cache Components.</p></div>
+        <div class="cmd"><code>npm run db:migrar</code><p>Aplica migrações pendentes de <code>src/lib/db/migracoes.ts</code>.</p></div>
+        <div class="cmd"><code>npm run db:demonstracao</code><p>Substitui tudo pelos dados fictícios.</p></div>
+        <div class="cmd"><code>BANCO_URL=./dados/community-hub.sqlite</code><p>SQLite (padrão). Troque por <code>postgres://…</code> para Postgres.</p></div>
+        <div class="cmd"><code>SEMEAR_DEMONSTRACAO=false</code><p>Em produção: não carregar dados fictícios com banco vazio.</p></div>
+        <div class="cmd"><code>NEXT_PUBLIC_FUSO_HORARIO=America/Sao_Paulo</code><p>Fuso usado para decidir se um encontro já aconteceu.</p></div>
+        <div class="cmd"><code>docker compose up -d</code><p>Postgres local para testar o segundo dialeto.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Community Hub · Infra &amp; Cloud — documentação de apresentação</span>
+    <span>Detalhes por funcionalidade em <code>docs/funcionalidades/</code></span>
+  </div>
+</footer>
+
+<script>
+/* ===== Conteúdo (fácil de editar) ===== */
+const ETAPAS = [
+  { cor:'#004254', titulo:'Escolher a comunidade', faz:'No menu lateral, você escolhe Infra, Cloud ou outra comunidade. Tudo o que aparece depois é só daquela comunidade.', quem:'Coordenação de cada comunidade', ganha:'Números separados, sem misturar turmas', exemplo:'Clicar em “Cloud” mostra só os eventos de Cloud' },
+  { cor:'#534199', titulo:'Cadastrar o evento', faz:'Cria uma capacitação, jornada, meetup, onboarding ou fórum, com nome, responsável, datas e horários.', quem:'Quem organiza o evento', ganha:'Agenda centralizada e status automático', exemplo:'“Azure Fundamentals”, terças e quintas, 19h' },
+  { cor:'#b54c04', titulo:'Montar os encontros', faz:'Clica nos dias do calendário ou usa “Repetir semanalmente” para gerar todas as datas de uma vez.', quem:'Quem organiza o evento', ganha:'Carga horária calculada sozinha', exemplo:'10 encontros = 20h de carga horária' },
+  { cor:'#246b4e', titulo:'Inscrever as pessoas', faz:'Importa a lista de inscritos ou adiciona pelo e-mail. Na jornada, marca quem foi Selecionado.', quem:'Coordenação', ganha:'Ninguém duplicado: o e-mail identifica a pessoa', exemplo:'Importar 40 nomes de uma planilha' },
+  { cor:'#e56813', titulo:'Registrar a presença', faz:'Depois de cada encontro, importa o relatório do Teams. O sistema soma o tempo de cada pessoa e decide se a presença vale.', quem:'Facilitador ou coordenação', ganha:'Sem conferência manual; dá para desfazer', exemplo:'Ficou 1h40 de 2h → presença válida' },
+  { cor:'#8661f5', titulo:'Acompanhar a frequência', faz:'Cada pessoa ganha uma situação: atingiu, baixa frequência, nunca compareceu, faltas seguidas… Alertas avisam o que está faltando.', quem:'Coordenação e facilitadores', ganha:'Agir antes que a pessoa desista', exemplo:'Filtro “Faltas recorrentes” mostra quem sumiu' },
+  { cor:'#0a382a', titulo:'Decidir o resultado (jornada)', faz:'Marca várias pessoas e registra de uma vez: aprovado, reprovado ou desistente.', quem:'Coordenação da jornada', ganha:'Fechamento da turma em poucos cliques', exemplo:'Filtrar “Atingiu” → marcar todos → Aprovar' },
+  { cor:'#002532', titulo:'Ver os números e guardar', faz:'Os indicadores da comunidade se atualizam sozinhos. Um backup completo pode ser baixado a qualquer momento.', quem:'Liderança e coordenação', ganha:'Relato confiável para apresentar resultados', exemplo:'250 participações de 39 pessoas únicas' },
+];
+const TIPOS = [
+  { cor:'#004254', nome:'Capacitação', rot:'vários encontros', desc:'Curso com começo, meio e fim. Mede a frequência de cada inscrito.', itens:['Lista de inscritos','Frequência e carga horária','Meta de aprovação'] },
+  { cor:'#534199', nome:'Jornada', rot:'vários encontros · certificação', desc:'Trilha seletiva: só os selecionados contam, e a coordenação define o resultado.', itens:['Inscritos e selecionados','Aprovado / reprovado / desistente','Ações em massa'] },
+  { cor:'#b54c04', nome:'Meetup', rot:'encontro único', desc:'Palestra ou conversa aberta. Conta quem apareceu e ficou.', itens:['Sem inscrição','Participantes via Teams','Ou total informado à mão'] },
+  { cor:'#246b4e', nome:'Onboarding', rot:'encontro único', desc:'Boas-vindas a novas pessoas da comunidade.', itens:['Sem inscrição','Presença via Teams','Turmas periódicas'] },
+  { cor:'#565652', nome:'Fórum', rot:'encontro único', desc:'Encontro periódico da comunidade para decisões e alinhamentos.', itens:['Pauta resumida','Presença via Teams','Pode ser cancelado'] },
+];
+const STATUS = [
+  ['s-ok','Atingiu','Frequência igual ou acima da meta (75%).'],
+  ['s-in','Em andamento','Ainda não atingiu, mas consegue com os próximos encontros.'],
+  ['s-al','Baixa frequência','Participou, mas está abaixo da meta.'],
+  ['s-ne','Nunca compareceu','Inscrito que não apareceu em nenhum encontro realizado.'],
+  ['s-al','Faltas recorrentes','Faltou 2 ou mais encontros seguidos.'],
+  ['s-in','Fora da lista','Teve presença sem estar inscrito.'],
+  ['s-tr','Não selecionado','Na jornada, inscrito que não entrou na turma.'],
+  ['s-tr','Aguardando início','Nenhum encontro aconteceu ainda.'],
+];
+const TABELAS = [
+  ['#004254','comunidades',[['id','pk'],['nome'],['cor'],['ordem']]],
+  ['#246b4e','pessoas',[['id','pk'],['comunidade_id','fk'],['email'],['nome'],['area']]],
+  ['#534199','eventos',[['id','pk'],['comunidade_id','fk'],['tipo'],['nome'],['data_inicio / data_fim'],['cancelado'],['total_manual','n']]],
+  ['#b54c04','encontros',[['id','pk'],['evento_id','fk'],['data'],['inicio / fim']]],
+  ['#8661f5','inscricoes',[['evento_id','fk'],['pessoa_id','fk'],['status'],['resultado','n'],['resultado_em','n']]],
+  ['#e56813','presencas',[['encontro_id','fk'],['pessoa_id','fk'],['minutos']]],
+  ['#565652','importacoes',[['id','pk'],['evento_id','fk'],['tipo / arquivo'],['importados · criados · ignorados'],['alteracoes (JSON)'],['desfeita']]],
+  ['#002532','configuracoes',[['id = 1','pk'],['percentual_presenca'],['percentual_aprovacao'],['faltas_recorrentes']]],
+];
+const STACK = [['Next.js','16 · App Router'],['React','19'],['Tailwind CSS','v4'],['shadcn/ui','Radix'],['Kysely','query builder'],['SQLite','node:sqlite'],['Postgres','pg'],['TypeScript','strict'],['lucide-react','ícones'],['sonner','avisos']];
+
+/* ===== Montagem ===== */
+const $ = (s, r = document) => r.querySelector(s);
+$('#lista-etapas').innerHTML = ETAPAS.map((e, i) => `
+  <article class="etapa revelar" style="--c:${e.cor}">
+    <div class="bolha">${i + 1}</div>
+    <div class="cartao3d"><div class="face">
+      <h3>${e.titulo}</h3>
+      <p class="faz">${e.faz}</p>
+      <div class="detalhes">
+        <div><b>Quem usa</b>${e.quem}</div>
+        <div><b>O que ganha</b>${e.ganha}</div>
+        <div><b>Exemplo</b>${e.exemplo}</div>
+      </div>
+    </div></div>
+  </article>`).join('');
+
+const anel = $('#anel');
+anel.innerHTML = TIPOS.map((t, i) => `
+  <div class="tipo" style="--c:${t.cor};--a:${i * 72}deg">
+    <span class="rot">${t.rot}</span><h3>${t.nome}</h3><p>${t.desc}</p>
+    <ul>${t.itens.map((x) => `<li>${x}</li>`).join('')}</ul>
+  </div>`).join('');
+let atual = 0, auto = null;
+const ctr = $('#controles-tipos');
+ctr.innerHTML = '<button type="button" data-mover="-1" aria-label="Anterior">←</button>' +
+  TIPOS.map((t, i) => `<button type="button" data-tipo="${i}" aria-pressed="${i === 0}">${t.nome}</button>`).join('') +
+  '<button type="button" data-mover="1" aria-label="Próximo">→</button>';
+function girarPara(i) {
+  atual = (i + TIPOS.length) % TIPOS.length;
+  anel.style.transform = `rotateY(${-atual * 72}deg)`;
+  ctr.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.tipo === atual)));
+}
+ctr.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  clearInterval(auto); auto = null;
+  if (b.dataset.mover) girarPara(atual + +b.dataset.mover); else girarPara(+b.dataset.tipo);
+});
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduzir) auto = setInterval(() => girarPara(atual + 1), 3800);
+
+$('#lista-status').innerHTML = STATUS.map(([c, t, d]) => `<div class="status"><span class="selo ${c}">${t}</span><p>${d}</p></div>`).join('');
+$('#tabelas').innerHTML = TABELAS.map(([c, n, cols]) => `<div class="tabela" style="--c:${c}"><h4>${n}</h4><ul>${cols.map(([col, k]) =>
+  `<li>${col}${k === 'pk' ? '<span class="k">PK</span>' : k === 'fk' ? '<span class="k fk">FK</span>' : k === 'n' ? '<span class="k n">nulo</span>' : ''}</li>`).join('')}</ul></div>`).join('');
+$('#stack').innerHTML = STACK.map(([n, v], i) => `<span style="--d:${i}">${n} <small>${v}</small></span>`).join('');
+
+/* Simulador de presença */
+const faixa = $('#minutos');
+function simular() {
+  const m = +faixa.value, p = Math.round(m / 120 * 100);
+  $('#min-txt').textContent = `${m} min`;
+  const barra = $('#barra'); barra.style.width = p + '%';
+  const chip = $('#chip');
+  if (m === 0) { chip.className = 'chip A'; chip.textContent = '·'; $('#ver-tit').textContent = 'Falta'; $('#ver-sub').textContent = 'Não apareceu no relatório do encontro.'; barra.style.background = 'var(--cinza-200)'; }
+  else if (p >= 75) { chip.className = 'chip P'; chip.textContent = 'P'; $('#ver-tit').textContent = 'Presença válida'; $('#ver-sub').textContent = `Ficou ${p}% do encontro — conta para a frequência.`; barra.style.background = 'linear-gradient(90deg,var(--verde-300),var(--verde-100))'; }
+  else { chip.className = 'chip H'; chip.textContent = '½'; $('#ver-tit').textContent = 'Parcial — não conta'; $('#ver-sub').textContent = `Ficou ${p}% — precisava de pelo menos 75% (90 min).`; barra.style.background = 'linear-gradient(90deg,var(--laranja-300),var(--laranja-100))'; }
+}
+faixa.addEventListener('input', simular); simular();
+
+/* Inclinação 3D dos cartões seguindo o mouse */
+document.addEventListener('pointermove', (e) => {
+  const c = e.target.closest('.cartao3d'); if (!c || reduzir) return;
+  const r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  c.firstElementChild.style.setProperty('--ry', `${x * 8}deg`);
+  c.firstElementChild.style.setProperty('--rx', `${-y * 8}deg`);
+});
+document.addEventListener('pointerout', (e) => {
+  const c = e.target.closest && e.target.closest('.cartao3d');
+  if (c && !c.contains(e.relatedTarget)) { c.firstElementChild.style.setProperty('--rx', '0deg'); c.firstElementChild.style.setProperty('--ry', '0deg'); }
+});
+/* Toque vira os cartões de resultado */
+document.querySelectorAll('.res').forEach((r) => r.addEventListener('click', () => r.classList.toggle('virado')));
+
+/* Revelar ao rolar + contadores + passos animados */
+const contar = (el) => {
+  const alvo = +el.dataset.contar, t0 = performance.now(), dur = 1400;
+  const passo = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+};
+const animarPassos = (lista) => {
+  const itens = [...lista.children]; let i = 0;
+  setInterval(() => { itens.forEach((p, j) => p.classList.toggle('ativo', j === i)); i = (i + 1) % itens.length; }, 1300);
+};
+const observador = new IntersectionObserver((entradas) => entradas.forEach((en) => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('visivel');
+  en.target.querySelectorAll('[data-contar]').forEach((el) => reduzir ? (el.textContent = el.dataset.contar) : contar(el));
+  en.target.querySelectorAll('[data-animar]').forEach((l) => !reduzir && animarPassos(l));
+  observador.unobserve(en.target);
+}), { threshold: .15 });
+document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+
+/* Alternador entre a parte não técnica e a técnica */
+const botoes = document.querySelectorAll('.alternador button');
+const pilula = $('.alternador .pilula');
+function posicionarPilula() {
+  const b = $('.alternador button[aria-selected=true]');
+  pilula.style.width = b.offsetWidth + 'px';
+  pilula.style.transform = `translateX(${b.offsetLeft - 4}px)`;
+}
+function mostrar(parte) {
+  botoes.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.parte === parte)));
+  $('#parte-negocio').hidden = parte !== 'negocio';
+  $('#parte-tecnica').hidden = parte !== 'tecnica';
+  posicionarPilula();
+  history.replaceState(null, '', parte === 'tecnica' ? '#tecnico' : '#');
+  scrollTo({ top: 0, behavior: reduzir ? 'auto' : 'smooth' });
+}
+botoes.forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.parte)));
+document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.ir)));
+addEventListener('resize', posicionarPilula);
+document.fonts?.ready.then(posicionarPilula);
+if (location.hash === '#tecnico') mostrar('tecnica'); else posicionarPilula();
+</script>
+</body>
+</html>

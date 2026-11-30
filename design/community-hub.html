@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Hub – Infra &amp; Cloud</title>
+<style>
+/* ===== Tokens (Group Design System – Indra Group / Minsait) ===== */
+:root{
+  --azul-oscuro:#002532;--azul:#004254;--blanco:#ffffff;--ceramica:#e3e2da;--acero:#aaaa9f;--acero-osc:#646459;
+  --green-100:#a9e8a7;--green-300:#44b757;--green-400:#246b4e;--green-500:#0a382a;
+  --orange-100:#ffa96e;--orange-50:#ffe2cf;--orange-300:#e56813;--orange-400:#b54c04;--orange-500:#84270b;
+  --violet-100:#c0b3f8;--violet-50:#ebe6fd;--violet-300:#8661f5;--violet-400:#534199;--violet-500:#0f0f6b;
+  --gray-200:#bcbbb5;--gray-400:#74746d;--gray-500:#565652;
+  --bg:#f1f0ea;--surface:#ffffff;--line:#e3e2da;--text:#002532;--muted:#646459;
+  --r-sm:4px;--r-md:8px;--r-lg:16px;--r-xl:20px;--r-full:999px;
+  --sh-sm:0 1px 2px rgba(0,37,50,.08);--sh-md:0 4px 12px rgba(0,37,50,.10);--sh-lg:0 12px 32px rgba(0,37,50,.14);
+  --font:"Manrope",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.4,0,.2,1);--dur:200ms;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--violet-300);outline-offset:2px}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:700}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Floating sidebar ===== */
+.side{position:fixed;top:16px;left:16px;bottom:16px;width:256px;background:var(--azul-oscuro);color:#fff;border-radius:var(--r-xl);box-shadow:var(--sh-lg);display:flex;flex-direction:column;gap:22px;padding:20px 14px;overflow-y:auto;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px}
+.mark{width:40px;height:40px;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:800;letter-spacing:.02em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.brand strong{display:block;font-size:15px}
+.brand small{display:block;color:var(--acero);font-size:12px}
+.side-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acero);padding:0 10px 8px}
+.side-sec{display:flex;flex-direction:column;gap:2px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left;font-weight:600;transition:background var(--dur) var(--ease)}
+.nav-btn:hover{background:rgba(255,255,255,.07)}
+.nav-btn.on{background:var(--azul)}
+.nav-btn[disabled]{cursor:default;color:var(--acero);font-weight:500}
+.nav-btn[disabled]:hover{background:transparent}
+.nav-btn .cnt,.nav-btn .soon{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:rgba(255,255,255,.1);color:#fff}
+.nav-btn .soon{background:transparent;border:1px solid rgba(170,170,159,.5);color:var(--acero)}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.nav-btn.small{min-height:36px;font-weight:500;font-size:13px;color:#e8e8e2}
+
+/* ===== Main ===== */
+.main{margin-left:288px;padding:28px 32px 72px;max-width:1480px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul)}
+.page-head h1{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.page-head p{margin:4px 0 0;max-width:640px}
+
+/* KPIs – chamfered cards (brand motif) */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.kpi-w{filter:drop-shadow(0 4px 10px rgba(0,37,50,.08))}
+.kpi{height:100%;background:var(--surface);padding:20px 22px;min-height:128px;display:flex;flex-direction:column;gap:6px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.kpi.dark{background:var(--azul-oscuro);color:#fff}
+.kpi .k-label{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi.dark .k-label{color:var(--acero)}
+.kpi .k-val{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.kpi .k-sub{font-size:12.5px;color:var(--muted)}
+.kpi.dark .k-sub{color:#d6d6cf}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{border:0;background:transparent;padding:10px 14px;min-height:44px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tab.on{color:var(--text);border-color:var(--azul)}
+.tab .cnt{font-size:11px;padding:1px 7px;border-radius:var(--r-full);background:var(--ceramica);color:var(--text)}
+
+/* Toolbar & category pills */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cat{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 8px 6px 14px;border-radius:var(--r-full);border:1px solid var(--line);background:var(--surface);font-weight:600;transition:all var(--dur) var(--ease)}
+.cat .n{min-width:26px;padding:2px 8px;border-radius:var(--r-full);background:var(--bg);font-size:12px;font-weight:700;text-align:center}
+.cat:hover{border-color:var(--gray-200)}
+.cat.on{background:var(--c);border-color:var(--c);color:#fff}
+.cat.on .n{background:rgba(255,255,255,.2);color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:14px;white-space:nowrap;transition:all var(--dur) var(--ease)}
+.btn.primary{background:var(--azul);color:#fff}
+.btn.primary:hover{background:var(--azul-oscuro)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--gray-200);background:#fafaf7}
+.btn.quiet{background:transparent;color:var(--azul);padding:6px 10px}
+.btn.quiet:hover{background:rgba(0,66,84,.07)}
+.btn.danger{background:var(--orange-500);color:#fff}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px}
+.btn.xs{min-height:30px;padding:3px 9px;font-size:12px;border-radius:7px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.icon-btn{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.icon-btn:hover{border-color:var(--gray-200)}
+.search{position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:12px;color:var(--muted)}
+.search input{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px 0 36px;width:220px}
+
+/* Event cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.ecard{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--surface);border:1px solid transparent;border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.ecard:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+.ecard.is-cancel{opacity:.72;background:#f8f8f5}
+.ecard .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ec-top{justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:var(--r-full);background:var(--t);color:var(--c)}
+.chip::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--c)}
+.ec-title{font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.005em}
+.ec-meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.ec-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--gray-200)}
+.ec-theme{font-size:13.5px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.strip{display:flex;gap:4px;flex-wrap:wrap}
+.strip i{width:14px;height:14px;border-radius:4px;background:var(--ceramica)}
+.strip i.done{background:var(--c)}
+.strip i.miss{background:repeating-linear-gradient(45deg,var(--orange-100) 0 3px,#fff 3px 6px);outline:1px solid var(--orange-300);outline-offset:-1px}
+.strip i.fut{background:transparent;outline:1.5px dashed var(--gray-200);outline-offset:-1.5px}
+.ec-dates{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.ec-foot{display:flex;align-items:center;gap:18px;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.ring{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ring small{font-size:12px;color:var(--muted);line-height:1.2;text-align:right}
+.big-n{display:flex;align-items:baseline;gap:8px}
+.big-n b{font-size:30px;font-weight:800;line-height:1}
+.tagm{font-size:11px;font-weight:700;padding:1px 7px;border-radius:var(--r-full);border:1px solid var(--gray-200);color:var(--muted)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:var(--r-full);white-space:nowrap}
+.badge.ok{background:#dcf5da;color:var(--green-500)}
+.badge.warn{background:var(--orange-50);color:var(--orange-500)}
+.badge.info{background:var(--violet-50);color:var(--violet-500)}
+.badge.mute{background:var(--ceramica);color:var(--gray-500)}
+.badge.dark{background:var(--azul-oscuro);color:#fff}
+.badge.line{background:transparent;border:1px dashed var(--gray-200);color:var(--muted)}
+
+/* Empty */
+.empty{grid-column:1/-1;background:var(--surface);border-radius:var(--r-lg);padding:48px 24px;text-align:center;border:1px dashed var(--gray-200)}
+.empty h3{font-size:18px;margin-bottom:6px}
+
+/* ===== Detail ===== */
+.back{margin-bottom:14px}
+.hero{background:var(--azul-oscuro);color:#fff;border-radius:var(--r-xl);padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;margin-bottom:18px;box-shadow:var(--sh-md)}
+.hero .eyebrow{color:var(--acero)}
+.hero h1{font-size:30px;font-weight:800;margin:6px 0 10px;letter-spacing:-.01em}
+.hero .meta{display:flex;gap:16px;flex-wrap:wrap;color:#e4e4de;font-size:13.5px}
+.hero .meta span{display:flex;align-items:center;gap:7px}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,minmax(96px,auto));gap:10px;align-self:end}
+.hk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.hk b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.hk span{font-size:12px;color:var(--acero)}
+.hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hero .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+.alerts{display:grid;gap:10px;margin-bottom:18px}
+.alert{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 16px;border-radius:14px;background:var(--surface);box-shadow:var(--sh-sm);flex-wrap:wrap}
+.alert .ai{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.alert.warn .ai{background:var(--orange-50);color:var(--orange-400)}
+.alert.info .ai{background:var(--violet-50);color:var(--violet-400)}
+.alert.mute .ai{background:var(--ceramica);color:var(--gray-500)}
+.alert .at{flex:1 1 280px;min-width:0}
+.alert .at b{display:block;font-size:14px}
+.alert .at span{font-size:13px;color:var(--muted)}
+
+/* Filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 7px 5px 12px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-full);font-size:13px;font-weight:600}
+.fchip .n{font-size:11.5px;font-weight:800;min-width:22px;text-align:center;padding:1px 6px;border-radius:var(--r-full);background:var(--bg)}
+.fchip.on{background:var(--azul-oscuro);border-color:var(--azul-oscuro);color:#fff}
+.fchip.on .n{background:rgba(255,255,255,.18)}
+
+/* Participant rows */
+.plist-wrap{overflow-x:auto;padding-bottom:6px}
+.plist{min-width:1080px;display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:24px minmax(180px,1.4fr) minmax(84px,.6fr) 52px minmax(104px,.8fr) minmax(250px,2fr) 40px 124px auto;align-items:center;gap:12px;background:var(--surface);padding:12px 14px;border-radius:14px;box-shadow:var(--sh-sm);border:1px solid transparent}
+.prow.head{background:transparent;box-shadow:none;padding:2px 14px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prow.dim{opacity:.62}
+.prow.picked{border-color:var(--violet-300)}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--ceramica);color:var(--azul-oscuro)}
+.who>div>b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who>div>span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar{display:flex;align-items:center;gap:8px}
+.fbar .tr{flex:1;height:8px;border-radius:var(--r-full);background:var(--ceramica);position:relative;overflow:hidden}
+.fbar .tr i{position:absolute;inset:0 auto 0 0;border-radius:var(--r-full);background:var(--azul)}
+.fbar .tr i.low{background:var(--orange-300)}
+.fbar .tr em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--azul-oscuro);opacity:.5}
+.fbar b{font-size:13px;min-width:38px;text-align:right}
+.pcs{display:flex;gap:3px;flex-wrap:wrap}
+.pc{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1}
+.pc.P{background:var(--green-100);color:var(--green-500)}
+.pc.H{background:var(--orange-50);color:var(--orange-500);outline:1px solid var(--orange-100);outline-offset:-1px}
+.pc.A{background:var(--ceramica);color:var(--gray-500)}
+.pc.F{background:transparent;outline:1.5px dashed var(--gray-200);outline-offset:-1.5px;color:var(--gray-400);font-weight:600}
+.row-act{display:flex;gap:4px;justify-content:flex-end}
+.bulk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--violet-50);margin-bottom:10px;flex-wrap:wrap}
+.bulk b{font-size:13.5px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--azul)}
+
+/* Meetings tab */
+.chart-card{background:var(--surface);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-sm);margin-bottom:16px}
+.chart-card h3{font-size:16px}
+.chart-card svg{width:100%;height:auto;display:block;margin-top:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mlist{display:grid;gap:10px}
+.mcard{display:grid;grid-template-columns:72px minmax(160px,1fr) minmax(220px,1.4fr) 80px auto;align-items:center;gap:18px;background:var(--surface);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-sm)}
+.mcard.future{background:#fafaf7;box-shadow:none;border:1px dashed var(--gray-200)}
+.dblock{width:64px;height:64px;border-radius:14px;background:var(--azul-oscuro);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.mcard.future .dblock{background:var(--ceramica);color:var(--azul-oscuro)}
+.dblock b{font-size:22px;font-weight:800}
+.dblock span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.minfo b{display:block;font-size:14.5px}
+.minfo span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.sbar{display:flex;height:10px;border-radius:var(--r-full);overflow:hidden;background:var(--ceramica)}
+.sbar i{display:block;height:100%}
+.slegend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
+.slegend b{color:var(--text)}
+.mpct{font-size:22px;font-weight:800;text-align:right}
+.mact{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.reg{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.reg.yes{color:var(--green-400)} .reg.no{color:var(--orange-400)}
+
+/* Imports */
+.ilist{display:grid;gap:10px}
+.icard{display:grid;grid-template-columns:44px minmax(200px,1fr) repeat(3,90px) auto;align-items:center;gap:16px;background:var(--surface);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-sm)}
+.icard.undone{opacity:.6}
+.icard .ii{width:44px;height:44px;border-radius:12px;background:var(--ceramica);display:grid;place-items:center;color:var(--azul)}
+.icard .num b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.icard .num span{font-size:12px;color:var(--muted)}
+
+/* ===== Modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,37,50,.45);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto;z-index:50;animation:fade .15s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--sh-lg);width:100%;max-width:560px;display:flex;flex-direction:column;animation:rise .2s var(--ease)}
+@keyframes rise{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
+.modal.lg{max-width:1160px}
+.modal.md{max-width:760px}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 14px}
+.m-head h2{font-size:21px;font-weight:800}
+.m-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.m-body{padding:4px 24px 20px;display:flex;flex-direction:column;gap:16px}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:#fafaf7;border-radius:0 0 var(--r-xl) var(--r-xl);flex-wrap:wrap}
+.fgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+.field{display:flex;flex-direction:column;gap:5px;grid-column:span 2}
+.field.s3{grid-column:span 3}.field.s6{grid-column:span 6}.field.s1{grid-column:span 1}
+.field label{font-size:12.5px;font-weight:700;color:var(--text)}
+.field label .req{color:var(--orange-400)}
+.field input,.field select,.field textarea{height:40px;border:1px solid var(--gray-200);border-radius:9px;padding:0 11px;background:#fff}
+.field textarea{height:72px;padding:9px 11px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--violet-300);outline-offset:0;border-color:transparent}
+.field .hint{font-size:12px;color:var(--muted)}
+.errors{background:var(--orange-50);color:var(--orange-500);border-radius:12px;padding:10px 14px;font-size:13px}
+.errors ul{margin:4px 0 0;padding-left:18px}
+.ok-note{background:#e3f6e1;color:var(--green-500);border-radius:12px;padding:10px 14px;font-size:13px}
+
+.editor{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.cal{border:1px solid var(--line);border-radius:16px;padding:14px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-size:15px}
+.cal-h small{display:block;font-size:12px;color:var(--muted);font-weight:600;text-align:center}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-g .dw{font-size:11px;font-weight:700;text-align:center;color:var(--muted);text-transform:uppercase;padding:4px 0}
+.cday{height:40px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:13px;position:relative}
+.cday:hover{background:var(--bg)}
+.cday.out{visibility:hidden}
+.cday.inp{background:#e2ecee}
+.cday.mk{background:var(--azul);color:#fff}
+.cday.today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.cday .x{position:absolute;top:2px;right:4px;font-size:9px;font-weight:800}
+.cal-leg{display:flex;gap:12px;margin-top:10px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.cal-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mtable{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto;padding-right:4px}
+.mrow{display:grid;grid-template-columns:28px minmax(140px,1.2fr) 108px 108px 70px 36px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--bg)}
+.mrow.head{background:transparent;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mrow input{height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;background:#fff;width:100%;min-width:0}
+.mrow .idx{font-weight:800;color:var(--muted);text-align:center;font-size:12px}
+.mrow .dur{font-weight:700;font-size:13px}
+.mrow.bad{outline:1.5px solid var(--orange-300)}
+.ed-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.repeat{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:#fafaf7}
+.wd{display:flex;gap:4px}
+.wd label{display:grid;place-items:center;width:38px;height:36px;border-radius:9px;border:1px solid var(--gray-200);font-size:12px;font-weight:700;cursor:pointer;background:#fff}
+.wd input{position:absolute;opacity:0;pointer-events:none}
+.wd input:checked+span{color:#fff}
+.wd label.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.totals{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.totals div b{font-size:20px;font-weight:800;display:block;line-height:1.1}
+.totals div span{font-size:12px;color:var(--muted)}
+
+.gridrows{display:flex;flex-direction:column;gap:6px;max-height:460px;overflow-y:auto}
+.grow{display:grid;grid-template-columns:minmax(200px,1fr) 110px 40px auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg)}
+.grow input{height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;width:100%;background:#fff}
+.found{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#e3f6e1}
+.drop{border:1.5px dashed var(--gray-200);border-radius:14px;padding:20px;text-align:center;background:#fafaf7}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--gray-200);cursor:pointer;font-weight:600;font-size:13px;flex:1 1 200px}
+.seg label.on{border-color:var(--azul);background:#e2ecee}
+
+/* Toast */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--azul-oscuro);color:#fff;padding:11px 18px;border-radius:12px;box-shadow:var(--sh-lg);font-weight:600;font-size:13.5px;animation:rise .2s var(--ease)}
+.toast.err{background:var(--orange-500)}
+
+@media (max-width:1100px){.hero{grid-template-columns:1fr}.hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.editor{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .side{position:static;width:auto;margin:12px 12px 0;max-height:none}
+  .side-sec.mods{flex-direction:row;flex-wrap:wrap}
+  .side-sec.mods .nav-btn{width:auto}
+  .main{margin-left:0;padding:18px 16px 64px}
+  .kpis{grid-template-columns:1fr}
+  .mcard{grid-template-columns:64px minmax(0,1fr);}
+  .mcard>.mbar,.mcard>.mpct,.mcard>.mact{grid-column:1/-1}
+  .mcard .mpct{text-align:left}
+  .icard{grid-template-columns:44px minmax(0,1fr)}
+  .icard>.num,.icard>.iact{grid-column:span 1}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .field,.field.s3,.field.s6,.field.s1{grid-column:span 2}
+  .search input{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="confirm-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="backup-file" accept=".json,application/json" class="sr" aria-hidden="true" tabindex="-1">
+
+<script>
+'use strict';
+/* =====================================================================
+   Community Hub – Infra & Cloud · v2.0 · Módulo de Eventos
+   Arquivo único, offline, dados no LocalStorage do navegador.
+   Todos os dados de demonstração são fictícios.
+   ===================================================================== */
+
+const STORE_KEY = 'communityHub.v2';
+const LEGACY_KEYS = ['communityHub', 'community-hub', 'communityHubData', 'communityHub.v1', 'community_hub', 'hubData'];
+const LEGACY_BACKUP_KEY = 'communityHub.legacyBackup';
+
+/* ---------- Utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const normEmail = e => String(e || '').trim().toLowerCase();
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return isoOf(d); };
+const todayISO = () => isoOf(new Date());
+const toMin = t => { if (!t || !/^\d{1,2}:\d{2}$/.test(t)) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const durOf = m => Math.max(0, (toMin(m.end) ?? 0) - (toMin(m.start) ?? 0));
+const fmtDur = min => { min = Math.round(min || 0); const h = Math.floor(min / 60), m = min % 60; return h ? (m ? `${h}h${pad(m)}` : `${h}h`) : `${m}min`; };
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESL = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const DOW = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const fmtD = s => { if (!s) return '—'; const d = parseISO(s); return pad(d.getDate()) + ' ' + MES[d.getMonth()]; };
+const fmtDY = s => { if (!s) return '—'; const d = parseISO(s); return pad(d.getDate()) + ' ' + MES[d.getMonth()] + ' ' + d.getFullYear(); };
+const fmtDT = iso => { const d = new Date(iso); return pad(d.getDate()) + ' ' + MES[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const isPast = m => new Date(m.date + 'T' + (m.end || '23:59')) <= new Date();
+const pct = v => v == null ? '—' : Math.round(v) + '%';
+const initials = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const stripAcc = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+
+const ICONS = {
+  layers: '<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".5"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+  route: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  heart: '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11 8.8 11s8.8-5.6 8.8-11Z"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  upload: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>',
+  next: '<path d="m9 18 6-6-6-6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
+};
+const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+
+const TYPES = {
+  capacitacao: { label: 'Capacitação', plural: 'Capacitações', novo: '+ Nova capacitação', series: true, color: '#004254', tint: '#dbe8eb' },
+  jornada: { label: 'Jornada', plural: 'Jornadas', novo: '+ Nova jornada', series: true, color: '#534199', tint: '#ebe6fd' },
+  meetup: { label: 'Meetup', plural: 'Meetups', novo: '+ Novo meetup', series: false, color: '#b54c04', tint: '#ffe8d8' },
+  onboarding: { label: 'Onboarding', plural: 'Onboardings', novo: '+ Novo onboarding', series: false, color: '#246b4e', tint: '#dcf3dc' },
+  forum: { label: 'Fórum', plural: 'Fóruns', novo: '+ Novo fórum', series: false, color: '#565652', tint: '#ebeae4' }
+};
+const TYPE_ORDER = ['capacitacao', 'jornada', 'meetup', 'onboarding', 'forum'];
+const COMM_COLORS = ['#65d16f', '#9c85ff', '#fc8535', '#aaaa9f', '#a9e8a7', '#c0b3f8'];
+
+/* ---------- Banco (LocalStorage) ---------- */
+let DB = null;
+const UI = { cat: 'capacitacao', eventId: null, tab: 'participantes', filter: 'todos', search: '', psearch: '', sel: new Set() };
+
+function emptyDB() {
+  return { version: 2, settings: { presencePct: 75, approvalPct: 75, recurrentAbsences: 2 }, activeId: null, order: [], communities: {} };
+}
+function newCommunity(db, name) {
+  const id = 'c_' + uid();
+  db.communities[id] = { id, name, color: COMM_COLORS[db.order.length % COMM_COLORS.length], people: {}, events: [], imports: [] };
+  db.order.push(id);
+  if (!db.activeId) db.activeId = id;
+  return db.communities[id];
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+  catch (e) { toast('Não foi possível salvar no navegador: ' + e.message, true); }
+}
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { /* storage indisponível */ }
+  if (raw) {
+    try { DB = migrate(JSON.parse(raw)); return; } catch (e) { console.warn('Falha ao ler dados v2', e); }
+  }
+  // Procura versões anteriores do Community Hub
+  for (const k of LEGACY_KEYS) {
+    let legacy = null;
+    try { legacy = localStorage.getItem(k); } catch (e) { }
+    if (!legacy) continue;
+    try {
+      const obj = JSON.parse(legacy);
+      DB = migrate(obj);
+      try { localStorage.setItem(LEGACY_BACKUP_KEY, legacy); } catch (e) { }
+      DB.migration = { from: k, at: new Date().toISOString() };
+      save();
+      setTimeout(() => toast('Dados da versão anterior migrados (cópia original preservada).'), 400);
+      return;
+    } catch (e) { console.warn('Falha ao migrar', k, e); }
+  }
+  DB = seedDemo();
+  save();
+}
+const C = () => DB.communities[DB.activeId];
+const person = pid => C().people[pid];
+const findPersonByEmail = (comm, email) => Object.values(comm.people).find(p => p.email === normEmail(email));
+function getOrCreatePerson(comm, { email, name, area }, created) {
+  const e = normEmail(email);
+  let p = findPersonByEmail(comm, e);
+  if (p) {
+    if (!p.name && name) p.name = name;
+    if (!p.area && area) p.area = area;
+    return p;
+  }
+  p = { id: 'p_' + uid(), email: e, name: (name || e.split('@')[0]).trim(), area: (area || '').trim() };
+  comm.people[p.id] = p;
+  if (created) created.push(p.id);
+  return p;
+}
+
+/* ---------- Migração (versões anteriores / backups) ---------- */
+function migrate(raw) {
+  if (raw && raw.version === 2 && raw.communities) {
+    const db = Object.assign(emptyDB(), raw);
+    db.settings = Object.assign(emptyDB().settings, raw.settings || {});
+    db.order = (db.order || Object.keys(db.communities)).filter(id => db.communities[id]);
+    for (const id of db.order) {
+      const c = db.communities[id];
+      c.people = c.people || {}; c.events = c.events || []; c.imports = c.imports || [];
+      c.events.forEach(normalizeEvent);
+    }
+    if (!db.activeId || !db.communities[db.activeId]) db.activeId = db.order[0] || null;
+    if (!db.order.length) { newCommunity(db, 'Infra'); newCommunity(db, 'Cloud'); }
+    return db;
+  }
+  return migrateLegacy(raw || {});
+}
+function normalizeEvent(ev) {
+  ev.meetings = ev.meetings || []; ev.enrollments = ev.enrollments || []; ev.attendance = ev.attendance || {};
+  ev.cancelled = !!ev.cancelled;
+  if (!TYPES[ev.type]) ev.type = 'capacitacao';
+  return ev;
+}
+function legacyType(t) {
+  const s = stripAcc(String(t || '')).toLowerCase();
+  if (s.includes('jorn')) return 'jornada';
+  if (s.includes('meet')) return 'meetup';
+  if (s.includes('onboard')) return 'onboarding';
+  if (s.includes('forum') || s.includes('fórum')) return 'forum';
+  return 'capacitacao';
+}
+function migrateLegacy(raw) {
+  const db = emptyDB();
+  if (raw.settings) {
+    const s = raw.settings;
+    db.settings.presencePct = +(s.presencePct ?? s.presenca ?? s.minPresence ?? s.percentualPresenca ?? 75) || 75;
+    db.settings.approvalPct = +(s.approvalPct ?? s.aprovacao ?? db.settings.presencePct) || 75;
+  }
+  const commByName = {};
+  const getComm = name => {
+    const n = String(name || 'Infra').trim();
+    const key = stripAcc(n).toLowerCase().replace(/^comunidade\s+(de\s+)?/, '');
+    if (!commByName[key]) commByName[key] = newCommunity(db, key.includes('cloud') ? 'Cloud' : key.includes('infra') ? 'Infra' : n);
+    return commByName[key];
+  };
+  const arr = (...keys) => { for (const k of keys) if (Array.isArray(raw[k])) return raw[k]; return []; };
+  const legacyPeople = arr('people', 'pessoas', 'participants', 'participantes', 'members', 'membros');
+  const peopleById = {};
+  legacyPeople.forEach(p => { if (p && (p.email || p.mail)) peopleById[p.id ?? p.email] = p; });
+
+  const lists = [
+    ...arr('events', 'eventos').map(e => [e, null]),
+    ...arr('capacitacoes', 'trainings').map(e => [e, 'capacitacao']),
+    ...arr('jornadas', 'journeys').map(e => [e, 'jornada']),
+    ...arr('meetups').map(e => [e, 'meetup']),
+    ...arr('onboardings').map(e => [e, 'onboarding']),
+    ...arr('foruns', 'forums').map(e => [e, 'forum'])
+  ];
+  for (const [le, forced] of lists) {
+    if (!le) continue;
+    const comm = getComm(le.community || le.comunidade || le.communityName);
+    const type = forced || legacyType(le.type || le.tipo || le.categoria);
+    const ev = normalizeEvent({
+      id: 'e_' + uid(), type, name: le.name || le.nome || le.titulo || le.tema || 'Evento sem nome',
+      facilitator: le.facilitator || le.facilitador || le.instrutor || le.responsavel || le.palestrante || '',
+      theme: le.theme || le.pauta || le.descricao || '',
+      startDate: le.startDate || le.dataInicio || le.inicio || le.date || le.data || '',
+      endDate: le.endDate || le.dataFim || le.termino || le.fim || '',
+      defStart: le.defStart || le.horaInicio || le.horarioInicio || '19:00',
+      defEnd: le.defEnd || le.horaFim || le.horarioFim || '20:00',
+      cancelled: /cancel/i.test(String(le.status || '')) || !!le.cancelado || !!le.cancelled,
+      manualTotal: le.manualTotal ?? le.totalParticipantes ?? null
+    });
+    const lMeet = le.meetings || le.encontros || le.sessions || le.aulas || [];
+    const idMap = {};
+    lMeet.forEach((m, i) => {
+      const nm = { id: 'm_' + uid(), date: m.date || m.data || '', start: m.start || m.inicio || ev.defStart, end: m.end || m.fim || ev.defEnd };
+      if (nm.date) { ev.meetings.push(nm); idMap[m.id ?? i] = nm.id; }
+    });
+    if (!ev.meetings.length && ev.startDate) ev.meetings.push({ id: 'm_' + uid(), date: ev.startDate, start: ev.defStart, end: ev.defEnd });
+    if (!ev.startDate && ev.meetings.length) ev.startDate = ev.meetings.map(m => m.date).sort()[0];
+    if (!ev.endDate && TYPES[type].series && ev.meetings.length) ev.endDate = ev.meetings.map(m => m.date).sort().slice(-1)[0];
+    const resolve = ref => {
+      if (!ref) return null;
+      if (typeof ref === 'string' && ref.includes('@')) return getOrCreatePerson(comm, { email: ref });
+      if (typeof ref === 'object' && (ref.email || ref.mail)) return getOrCreatePerson(comm, { email: ref.email || ref.mail, name: ref.name || ref.nome, area: ref.area || ref.departamento });
+      const lp = peopleById[ref];
+      return lp ? getOrCreatePerson(comm, { email: lp.email || lp.mail, name: lp.name || lp.nome, area: lp.area }) : null;
+    };
+    (le.enrollments || le.inscritos || le.participants || le.participantes || []).forEach(r => {
+      const p = resolve(r.personId ?? r.email ?? r);
+      if (p && !ev.enrollments.some(e => e.personId === p.id)) {
+        const st = String(r.status || r.situacao || '');
+        ev.enrollments.push({ personId: p.id, status: /selecion/i.test(st) || r.selected || r.selecionado ? 'Selecionado' : 'Inscrito' });
+      }
+    });
+    const att = le.attendance || le.presencas || le.presencas_registradas || [];
+    if (Array.isArray(att)) {
+      att.forEach(a => {
+        const p = resolve(a.personId ?? a.email ?? a.pessoa);
+        const mid = idMap[a.meetingId ?? a.encontro ?? a.meeting] || ev.meetings[0]?.id;
+        if (!p || !mid) return;
+        const m = ev.meetings.find(x => x.id === mid);
+        let min = +(a.minutes ?? a.minutos ?? 0);
+        if (!min && (a.present === true || a.presente === true || a.status === 'P')) min = durOf(m);
+        if (min > 0) (ev.attendance[mid] = ev.attendance[mid] || {})[p.id] = min;
+      });
+    }
+    comm.events.push(ev);
+  }
+  if (!db.order.length || !Object.values(db.communities).some(c => c.events.length)) return seedDemo();
+  if (!Object.values(db.communities).some(c => c.name === 'Infra')) newCommunity(db, 'Infra');
+  if (!Object.values(db.communities).some(c => c.name === 'Cloud')) newCommunity(db, 'Cloud');
+  return db;
+}
+
+/* ---------- Regras de negócio ---------- */
+const S = () => DB.settings;
+const sortedMeetings = ev => [...ev.meetings].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+const isSeries = ev => TYPES[ev.type].series;
+function mStat(ev, m, pid) {
+  const v = (ev.attendance[m.id] || {})[pid] || 0;
+  if (v <= 0) return 'A';
+  return v / (durOf(m) || 1) * 100 >= S().presencePct ? 'P' : 'H';
+}
+const hasAtt = (ev, m) => Object.values(ev.attendance[m.id] || {}).some(v => v > 0);
+function attendeeIds(ev) {
+  const s = new Set();
+  for (const mid in ev.attendance) for (const pid in ev.attendance[mid]) if (ev.attendance[mid][pid] > 0) s.add(pid);
+  return [...s];
+}
+const enrollOf = (ev, pid) => ev.enrollments.find(e => e.personId === pid);
+function countedIds(ev) {
+  if (!isSeries(ev)) return attendeeIds(ev);
+  return ev.enrollments.filter(e => ev.type !== 'jornada' || e.status === 'Selecionado').map(e => e.personId);
+}
+function outsiders(ev) {
+  if (!isSeries(ev)) return [];
+  const en = new Set(ev.enrollments.map(e => e.personId));
+  return attendeeIds(ev).filter(pid => !en.has(pid) && person(pid));
+}
+function personStats(ev, pid) {
+  const ms = sortedMeetings(ev);
+  let P = 0, H = 0, A = 0, streak = 0, maxStreak = 0, total = 0, past = 0, fut = 0;
+  const seq = ms.map(m => {
+    const v = (ev.attendance[m.id] || {})[pid] || 0;
+    if (!isPast(m)) { fut++; return { m, s: 'F', v }; }
+    past++; total += v;
+    const s = mStat(ev, m, pid);
+    if (s === 'P') P++; else if (s === 'H') H++; else A++;
+    if (s === 'A') { streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0;
+    return { m, s, v };
+  });
+  const meta = S().approvalPct;
+  const freq = past ? P / past * 100 : null;
+  const reached = freq !== null && freq >= meta;
+  const inProgress = !reached && fut > 0 && ms.length > 0 && (P + fut) / ms.length * 100 >= meta;
+  return { seq, P, H, A, past, fut, freq, reached, inProgress, maxStreak, total };
+}
+function eventStatus(ev) {
+  if (ev.cancelled) return 'cancelado';
+  const ms = ev.meetings;
+  if (!ms.length) return 'rascunho';
+  const past = ms.filter(isPast).length;
+  if (past === ms.length) return 'concluido';
+  if (past > 0) return 'andamento';
+  return 'agendado';
+}
+function eventStats(ev) {
+  const ms = sortedMeetings(ev), past = ms.filter(isPast);
+  const ids = countedIds(ev);
+  let P = 0;
+  past.forEach(m => ids.forEach(pid => { if (mStat(ev, m, pid) === 'P') P++; }));
+  const participation = isSeries(ev) && ids.length && past.length ? P / (ids.length * past.length) * 100 : null;
+  const approved = isSeries(ev) ? ids.filter(pid => personStats(ev, pid).reached).length : 0;
+  let participants = 0;
+  if (!isSeries(ev)) {
+    const m = ms[0];
+    const real = m ? attendeeIds(ev).filter(pid => mStat(ev, m, pid) === 'P').length : 0;
+    participants = (!m || !hasAtt(ev, m)) && ev.manualTotal != null && ev.manualTotal !== '' ? +ev.manualTotal : real;
+  }
+  return { ms, past, ids, P, participation, approved, participants, hours: ms.reduce((a, m) => a + durOf(m), 0) };
+}
+function communityKPIs(comm) {
+  const evs = comm.events.filter(e => !e.cancelled);
+  const realized = evs.filter(e => e.meetings.some(isPast)).length;
+  let part = 0; const uniq = new Set();
+  evs.forEach(ev => {
+    const sel = ev.type === 'jornada' ? new Set(countedIds(ev)) : null;
+    ev.meetings.forEach(m => {
+      const a = ev.attendance[m.id] || {};
+      let any = false;
+      for (const pid in a) {
+        if (sel && !sel.has(pid)) continue;
+        if (mStat(ev, m, pid) === 'P') { part++; any = true; const p = comm.people[pid]; if (p) uniq.add(p.email); }
+      }
+      if (!isSeries(ev) && !hasAtt(ev, m) && isPast(m) && ev.manualTotal != null && ev.manualTotal !== '') part += +ev.manualTotal || 0;
+    });
+  });
+  return { realized, total: comm.events.length, cancelled: comm.events.length - evs.length, part, uniq: uniq.size, people: Object.keys(comm.people).length };
+}
+
+/* ---------- Renderização ---------- */
+function render() {
+  if (UI.eventId && !C().events.find(e => e.id === UI.eventId)) UI.eventId = null;
+  $('#app').innerHTML = sidebar() + `<main class="main" id="main">${UI.eventId ? detailView() : eventsView()}</main>`;
+}
+function sidebar() {
+  const comms = DB.order.map(id => DB.communities[id]);
+  return `<aside class="side" aria-label="Menu principal">
+    <div class="brand"><span class="mark" aria-hidden="true">CH</span><div><strong>Community Hub</strong><small>Infra &amp; Cloud · Capacidades Tech</small></div></div>
+    <div class="side-sec"><div class="side-label">Comunidades</div>
+      ${comms.map(c => `<button class="nav-btn ${c.id === DB.activeId ? 'on' : ''}" data-a="community" data-id="${c.id}" aria-current="${c.id === DB.activeId}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${c.events.length}</span></button>`).join('')}
+      <button class="nav-btn small" data-a="new-community">${ic('plus')} Nova comunidade</button>
+    </div>
+    <nav class="side-sec mods" aria-label="Módulos"><div class="side-label">Módulos</div>
+      <button class="nav-btn on" data-a="home">${ic('layers')} Eventos</button>
+      <button class="nav-btn" disabled>${ic('award')} Certificações<span class="soon">em breve</span></button>
+      <button class="nav-btn" disabled>${ic('heart')} Engajamento<span class="soon">em breve</span></button>
+      <button class="nav-btn" disabled>${ic('chart')} Relatórios<span class="soon">em breve</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="nav-btn small" data-a="settings">${ic('settings')} Regras e percentuais</button>
+      <button class="nav-btn small" data-a="export">${ic('download')} Exportar backup (JSON)</button>
+      <button class="nav-btn small" data-a="import-backup">${ic('upload')} Restaurar backup</button>
+      <button class="nav-btn small" data-a="reset-demo">${ic('refresh')} Recarregar dados de demonstração</button>
+    </div>
+  </aside>`;
+}
+function kpi(label, val, sub, icon, dark) {
+  return `<div class="kpi-w"><div class="kpi ${dark ? 'dark' : ''}"><span class="k-label">${ic(icon)} ${label}</span><span class="k-val">${val}</span><span class="k-sub">${sub}</span></div></div>`;
+}
+function eventsView() {
+  const c = C(), k = communityKPIs(c);
+  const counts = Object.fromEntries(TYPE_ORDER.map(t => [t, c.events.filter(e => e.type === t).length]));
+  const T = TYPES[UI.cat];
+  return `
+  <header class="page-head"><div><div class="eyebrow">Comunidade</div><h1>${esc(c.name)}</h1>
+    <p class="muted">Eventos, inscritos, presenças e indicadores exclusivos desta comunidade.</p></div></header>
+  <section class="kpis" aria-label="Indicadores da comunidade">
+    ${kpi('Eventos realizados', k.realized, `${plural(k.total, 'evento cadastrado', 'eventos cadastrados')}${k.cancelled ? ' · ' + plural(k.cancelled, 'cancelado', 'cancelados') + ' fora da conta' : ''}`, 'calendar', true)}
+    ${kpi('Participações', k.part, `Presenças válidas (≥ ${S().presencePct}% do encontro)`, 'check')}
+    ${kpi('Pessoas únicas', k.uniq, `E-mails distintos com presença · ${k.people} pessoas na base`, 'users')}
+  </section>
+  <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true">${ic('layers')} Eventos da comunidade <span class="cnt">${c.events.length}</span></button></div>
+  <div class="toolbar">
+    <div class="cats" role="group" aria-label="Categorias">
+      ${TYPE_ORDER.map(t => `<button class="cat ${UI.cat === t ? 'on' : ''}" style="--c:${TYPES[t].color}" data-a="cat" data-t="${t}" aria-pressed="${UI.cat === t}">${TYPES[t].plural}<span class="n">${counts[t]}</span></button>`).join('')}
+    </div>
+    <div class="actions">
+      <label class="search"><span class="sr">Buscar evento</span>${ic('search')}<input data-f="search" placeholder="Buscar por nome" value="${esc(UI.search)}"></label>
+      <button class="btn ghost" data-a="open-import">${ic('upload')} Importar planilha</button>
+      <button class="btn primary" data-a="new-event">${T.novo}</button>
+    </div>
+  </div>
+  <div class="grid" id="cards">${cardsHTML()}</div>`;
+}
+function cardsHTML() {
+  const order = { andamento: 0, agendado: 1, rascunho: 2, concluido: 3, cancelado: 4 };
+  const q = stripAcc(UI.search).toLowerCase();
+  const list = C().events.filter(e => e.type === UI.cat && (!q || stripAcc(e.name + ' ' + (e.facilitator || '') + ' ' + (e.theme || '')).toLowerCase().includes(q)))
+    .sort((a, b) => order[eventStatus(a)] - order[eventStatus(b)] || String(b.startDate).localeCompare(String(a.startDate)));
+  if (!list.length) {
+    const T = TYPES[UI.cat];
+    return `<div class="empty"><h3>${q ? 'Nenhum evento encontrado' : 'Nenhum(a) ' + T.label.toLowerCase() + ' por aqui ainda'}</h3><p class="muted">${q ? 'Tente outro termo de busca.' : 'Cadastre o primeiro ou importe uma planilha.'}</p>${q ? '' : `<button class="btn primary" data-a="new-event">${T.novo}</button>`}</div>`;
+  }
+  return list.map(ev => isSeries(ev) ? seriesCard(ev) : singleCard(ev)).join('');
+}
+function statusBadge(ev) {
+  const s = eventStatus(ev);
+  return { cancelado: '<span class="badge mute">Cancelado</span>', concluido: '<span class="badge dark">Concluído</span>', andamento: '<span class="badge ok">Em andamento</span>', agendado: '<span class="badge info">Agendado</span>', rascunho: '<span class="badge line">Sem encontros</span>' }[s];
+}
+function ring(v, color, size = 56) {
+  const r = size / 2 - 5, c = 2 * Math.PI * r, p = v == null ? 0 : Math.max(0, Math.min(100, v));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Participação ${pct(v)}">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e3e2da" stroke-width="6"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${size > 50 ? 13 : 11}" font-weight="800" fill="#002532" font-family="Manrope,sans-serif">${pct(v)}</text></svg>`;
+}
+function compactDates(ms) {
+  const groups = [];
+  ms.forEach(m => { const d = parseISO(m.date); const key = MES[d.getMonth()]; const g = groups[groups.length - 1]; if (g && g.key === key) g.days.push(pad(d.getDate())); else groups.push({ key, days: [pad(d.getDate())] }); });
+  return groups.map(g => g.days.join(' · ') + ' ' + g.key).join('  |  ');
+}
+function seriesCard(ev) {
+  const T = TYPES[ev.type], st = eventStats(ev), ms = st.ms;
+  const sel = ev.enrollments.filter(e => e.status === 'Selecionado').length;
+  const dots = ms.map(m => { const p = isPast(m); const cls = !p ? 'fut' : hasAtt(ev, m) ? 'done' : 'miss'; return `<i class="${cls}" title="${fmtDY(m.date)} ${m.start}–${m.end}${p && !hasAtt(ev, m) ? ' · sem presença registrada' : ''}"></i>`; }).join('');
+  return `<button class="ecard ${ev.cancelled ? 'is-cancel' : ''}" style="--c:${T.color};--t:${T.tint}" data-a="open-event" data-id="${ev.id}">
+    <span class="row ec-top"><span class="chip">${T.label}</span>${statusBadge(ev)}</span>
+    <span class="ec-title">${esc(ev.name)}</span>
+    <span class="ec-meta">${ic('user')} ${esc(ev.facilitator || 'Sem facilitador definido')}</span>
+    <span class="ec-meta">${ic('calendar')} ${fmtD(ev.startDate)} – ${fmtDY(ev.endDate || ev.startDate)}<span class="sep"></span>${ic('clock')} ${esc(ev.defStart)}–${esc(ev.defEnd)}</span>
+    <span style="display:flex;flex-direction:column;gap:6px">
+      <span class="strip" aria-hidden="true">${dots || '<span class="muted" style="font-size:12px">Nenhum encontro</span>'}</span>
+      <span class="ec-meta" style="font-size:12px">${st.past.length} de ${plural(ms.length, 'encontro realizado', 'encontros realizados')}</span>
+      ${ms.length ? `<span class="ec-dates">${compactDates(ms)}</span>` : ''}
+    </span>
+    <span class="ec-foot">
+      <span class="stat"><b>${ev.enrollments.length}</b><span>inscritos</span></span>
+      ${ev.type === 'jornada' ? `<span class="stat"><b>${sel}</b><span>selecionados</span></span>` : ''}
+      <span class="ring"><small>participação${ev.type === 'jornada' ? '<br>dos selecionados' : ''}</small>${ring(st.participation, T.color)}</span>
+    </span>
+  </button>`;
+}
+function singleCard(ev) {
+  const T = TYPES[ev.type], st = eventStats(ev), m = st.ms[0];
+  const manual = m && !hasAtt(ev, m) && ev.manualTotal != null && ev.manualTotal !== '';
+  return `<button class="ecard ${ev.cancelled ? 'is-cancel' : ''}" style="--c:${T.color};--t:${T.tint}" data-a="open-event" data-id="${ev.id}">
+    <span class="row ec-top"><span class="chip">${T.label}</span>${statusBadge(ev)}</span>
+    <span class="ec-title">${esc(ev.name)}</span>
+    ${ev.theme ? `<span class="ec-theme">${esc(ev.theme)}</span>` : ''}
+    <span class="ec-meta">${ic('calendar')} ${m ? fmtDY(m.date) : '—'}<span class="sep"></span>${ic('clock')} ${m ? `${m.start}–${m.end} · ${fmtDur(durOf(m))}` : '—'}</span>
+    <span class="ec-meta">${ic('mic')} ${esc(ev.facilitator || 'Sem responsável definido')}</span>
+    <span class="ec-foot"><span class="big-n"><b>${m && isPast(m) || manual ? st.participants : '—'}</b><span class="muted">participantes</span></span>
+      ${manual ? '<span class="tagm">informado manualmente</span>' : m && hasAtt(ev, m) ? '<span class="tagm">via Teams</span>' : ''}
+    </span>
+  </button>`;
+}
+
+/* ---------- Detalhe ---------- */
+function curEvent() { return C().events.find(e => e.id === UI.eventId); }
+function detailView() {
+  const ev = curEvent(), T = TYPES[ev.type], st = eventStats(ev);
+  const series = isSeries(ev);
+  const sel = ev.enrollments.filter(e => e.status === 'Selecionado').length;
+  const imports = C().imports.filter(i => i.eventId === ev.id);
+  const hk = series ? [
+    [ev.enrollments.length, 'inscritos'],
+    ...(ev.type === 'jornada' ? [[sel, 'selecionados']] : []),
+    [pct(st.participation), 'participação'],
+    [st.approved, `atingiram ${S().approvalPct}%`],
+    ...(ev.type === 'jornada' ? [] : [[fmtDur(st.hours), 'carga horária']])
+  ] : [
+    [st.ms[0] && (isPast(st.ms[0]) || ev.manualTotal) ? st.participants : '—', 'participantes'],
+    [attendeeIds(ev).length, 'no relatório'],
+    [st.ms[0] ? fmtDur(durOf(st.ms[0])) : '—', 'duração'],
+    [imports.filter(i => !i.undone).length, 'importações']
+  ];
+  return `
+  <button class="btn quiet back" data-a="back">${ic('back')} Eventos de ${esc(C().name)}</button>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" style="display:flex;gap:10px;align-items:center">${T.label} · ${esc(C().name)} ${statusBadge(ev)}</div>
+      <h1>${esc(ev.name)}</h1>
+      ${ev.theme ? `<p style="margin:0 0 12px;color:#e4e4de;max-width:720px">${esc(ev.theme)}</p>` : ''}
+      <div class="meta">
+        <span>${ic(series ? 'user' : 'mic')} ${esc(ev.facilitator || '—')}</span>
+        <span>${ic('calendar')} ${series ? `${fmtDY(ev.startDate)} – ${fmtDY(ev.endDate || ev.startDate)}` : fmtDY(st.ms[0]?.date)}</span>
+        <span>${ic('clock')} ${series ? `${esc(ev.defStart)}–${esc(ev.defEnd)} · ${plural(st.ms.length, 'encontro', 'encontros')}` : st.ms[0] ? `${st.ms[0].start}–${st.ms[0].end}` : '—'}</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn ghost sm" data-a="edit-event">${ic('edit')} Editar</button>
+        <button class="btn ghost sm" data-a="open-import" data-ev="${ev.id}">${ic('upload')} Importar planilha</button>
+        <button class="btn ghost sm" data-a="delete-event">${ic('trash')} Excluir</button>
+      </div>
+    </div>
+    <div class="hero-kpis">${hk.map(([v, l]) => `<div class="hk"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  </section>
+  ${alertsHTML(ev)}
+  <div class="tabs" role="tablist">
+    ${[['participantes', 'Participantes', series ? ev.enrollments.length + outsiders(ev).length : attendeeIds(ev).length, 'users'], ['encontros', 'Encontros e frequência', ev.meetings.length, 'calendar'], ['importacoes', 'Importações', imports.length, 'file']]
+      .map(([k, l, n, i]) => `<button class="tab ${UI.tab === k ? 'on' : ''}" role="tab" aria-selected="${UI.tab === k}" data-a="tab" data-t="${k}">${ic(i)} ${l} <span class="cnt">${n}</span></button>`).join('')}
+  </div>
+  ${UI.tab === 'participantes' ? participantsTab(ev) : UI.tab === 'encontros' ? meetingsTab(ev) : importsTab(ev)}`;
+}
+function alertsHTML(ev) {
+  const out = [];
+  const missing = sortedMeetings(ev).filter(m => isPast(m) && !hasAtt(ev, m));
+  if (ev.cancelled) out.push(['mute', 'info', 'Evento cancelado', 'Este evento não entra em nenhum indicador da comunidade.', '']);
+  if (missing.length && !(ev.manualTotal && !isSeries(ev)))
+    out.push(['warn', 'alert', plural(missing.length, 'encontro já realizado sem presença registrada', 'encontros já realizados sem presença registrada'), missing.map(m => fmtD(m.date)).join(', '),
+      `<button class="btn ghost sm" data-a="import-teams" data-mid="${missing[0].id}">${ic('upload')} Importar Teams</button><button class="btn quiet sm" data-a="tab" data-t="encontros">Ver encontros</button>`]);
+  if (isSeries(ev)) {
+    const outs = outsiders(ev);
+    if (outs.length) out.push(['info', 'users', plural(outs.length, 'pessoa com presença não está inscrita', 'pessoas com presença não estão inscritas'), outs.slice(0, 4).map(pid => esc(person(pid).name)).join(', ') + (outs.length > 4 ? ` e mais ${outs.length - 4}` : ''),
+      `<button class="btn primary sm" data-a="add-outsiders">${ic('plus')} Adicionar aos inscritos</button><button class="btn quiet sm" data-a="filter" data-f="fora">Ver</button>`]);
+    if (!ev.enrollments.length) out.push(['warn', 'alert', `${TYPES[ev.type].label} sem lista de inscritos`, 'Importe a lista ou adicione inscritos para calcular frequência e participação.',
+      `<button class="btn ghost sm" data-a="open-import" data-ev="${ev.id}" data-kind="enroll">${ic('upload')} Importar inscritos</button><button class="btn quiet sm" data-a="add-enroll">${ic('plus')} Adicionar inscrito</button>`]);
+    if (ev.type === 'jornada' && ev.enrollments.length && !ev.enrollments.some(e => e.status === 'Selecionado'))
+      out.push(['warn', 'alert', 'Há inscritos, mas nenhum selecionado', 'Só os selecionados entram nos cálculos de participação e frequência da jornada.',
+        `<button class="btn ghost sm" data-a="select-all-rows">Selecionar inscritos</button>`]);
+  }
+  if (!out.length) return '';
+  return `<div class="alerts" aria-label="Alertas">${out.map(([k, i, t, d, a]) => `<div class="alert ${k}"><span class="ai">${ic(i)}</span><div class="at"><b>${t}</b><span>${d}</span></div><div class="actions">${a}</div></div>`).join('')}</div>`;
+}
+
+/* Participantes */
+function participantRows(ev) {
+  const series = isSeries(ev);
+  let base;
+  if (series) {
+    base = ev.enrollments.filter(e => person(e.personId)).map(e => ({ pid: e.personId, status: e.status, outside: false }))
+      .concat(outsiders(ev).map(pid => ({ pid, status: null, outside: true })));
+  } else base = attendeeIds(ev).filter(pid => person(pid)).map(pid => ({ pid, status: null, outside: false }));
+  const N = S().recurrentAbsences;
+  return base.map(r => {
+    const p = person(r.pid), stt = personStats(ev, r.pid);
+    const counted = series ? (!r.outside && (ev.type !== 'jornada' || r.status === 'Selecionado')) : true;
+    const f = {
+      todos: true,
+      atingiu: counted && stt.reached,
+      baixa: counted && !stt.reached && stt.P > 0 && stt.past > 0,
+      nunca: counted && stt.past > 0 && stt.P === 0 && stt.H === 0,
+      recorrentes: counted && stt.maxStreak >= N,
+      andamento: counted && stt.inProgress,
+      fora: r.outside
+    };
+    return { ...r, p, s: stt, counted, f };
+  }).sort((a, b) => a.p.name.localeCompare(b.p.name, 'pt-BR'));
+}
+function rowStatus(ev, r) {
+  if (r.outside) return '<span class="badge info">Fora da lista</span>';
+  if (ev.type === 'jornada' && r.status !== 'Selecionado') return '<span class="badge line">Não selecionado</span>';
+  if (!isSeries(ev)) return r.s.P ? '<span class="badge ok">Presença válida</span>' : '<span class="badge warn">Parcial</span>';
+  if (r.s.past === 0) return '<span class="badge line">Aguardando início</span>';
+  if (r.s.reached) return '<span class="badge ok">Atingiu</span>';
+  if (r.s.inProgress) return '<span class="badge info">Em andamento</span>';
+  if (r.s.P > 0) return '<span class="badge warn">Baixa frequência</span>';
+  return '<span class="badge mute">Nunca compareceu</span>';
+}
+function participantsTab(ev) {
+  const series = isSeries(ev), jornada = ev.type === 'jornada';
+  const rows = participantRows(ev);
+  const FL = series ? [['todos', 'Todos'], ['atingiu', 'Atingiu'], ['baixa', 'Baixa frequência'], ['nunca', 'Nunca compareceram'], ['recorrentes', `Faltas recorrentes (${S().recurrentAbsences}+)`], ['andamento', 'Em andamento'], ['fora', 'Fora da lista']]
+    : [['todos', 'Todos'], ['atingiu', 'Presença válida'], ['baixa', 'Parcial']];
+  if (!FL.some(f => f[0] === UI.filter)) UI.filter = 'todos';
+  const q = stripAcc(UI.psearch).toLowerCase();
+  const vis = rows.filter(r => r.f[UI.filter] && (!q || stripAcc(r.p.name + ' ' + r.p.email + ' ' + r.p.area).toLowerCase().includes(q)));
+  const ms = sortedMeetings(ev);
+  const meta = S().approvalPct;
+  const selCount = [...UI.sel].filter(pid => enrollOf(ev, pid)).length;
+  const head = `<div class="prow head"><span>${jornada ? `<input type="checkbox" aria-label="Marcar todos visíveis" data-a="check-all" ${vis.length && vis.filter(r => !r.outside).every(r => UI.sel.has(r.pid)) ? 'checked' : ''}>` : ''}</span><span>Participante</span><span>Área</span><span>Tempo</span><span>Frequência</span><span>Presença por encontro</span><span>Faltas</span><span>Status</span><span></span></div>`;
+  const body = vis.map(r => {
+    const s = r.s;
+    const bar = series ? `<div class="fbar"><div class="tr"><i class="${s.freq != null && s.freq < meta ? 'low' : ''}" style="width:${s.freq ?? 0}%"></i><em style="left:${meta}%"></em></div><b>${pct(s.freq)}</b></div>`
+      : `<div class="fbar"><div class="tr"><i style="width:${Math.min(100, s.total / (durOf(ms[0]) || 1) * 100)}%"></i><em style="left:${S().presencePct}%"></em></div><b>${pct(s.total / (durOf(ms[0]) || 1) * 100)}</b></div>`;
+    const chips = s.seq.map(x => `<span class="pc ${x.s}" title="${fmtD(x.m.date)} · ${x.s === 'F' ? 'futuro' : Math.round(x.v) + ' de ' + durOf(x.m) + ' min'}">${{ P: 'P', H: '½', A: '·', F: '' }[x.s]}</span>`).join('');
+    return `<div class="prow ${!r.counted && !r.outside ? 'dim' : ''} ${UI.sel.has(r.pid) ? 'picked' : ''}">
+      <span>${jornada && !r.outside ? `<input type="checkbox" data-a="check" data-pid="${r.pid}" aria-label="Marcar ${esc(r.p.name)}" ${UI.sel.has(r.pid) ? 'checked' : ''}>` : ''}</span>
+      <div class="who"><span class="av" aria-hidden="true">${esc(initials(r.p.name))}</span><div style="min-width:0"><b>${esc(r.p.name)}</b><span>${esc(r.p.email)}</span></div></div>
+      <span class="muted" style="font-size:13px">${esc(r.p.area || '—')}</span>
+      <span style="font-weight:700">${fmtDur(s.total)}</span>
+      ${bar}
+      <div class="pcs">${chips}</div>
+      <span style="font-weight:700">${s.A}</span>
+      <span>${rowStatus(ev, r)}</span>
+      <div class="row-act">${r.outside ? `<button class="btn xs primary" data-a="add-outsider" data-pid="${r.pid}">+ Inscrever</button>` : ''}
+        <button class="btn xs ghost" data-a="presence" data-pid="${r.pid}">Presença</button>
+        <button class="icon-btn" style="width:30px;height:30px" data-a="remove-person" data-pid="${r.pid}" aria-label="Remover ${esc(r.p.name)}">${ic('trash')}</button></div>
+    </div>`;
+  }).join('');
+  return `
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filtros">${FL.map(([k, l]) => `<button class="fchip ${UI.filter === k ? 'on' : ''}" data-a="filter" data-f="${k}" aria-pressed="${UI.filter === k}">${l}<span class="n">${rows.filter(r => r.f[k]).length}</span></button>`).join('')}</div>
+    <div class="actions">
+      <label class="search"><span class="sr">Buscar participante</span>${ic('search')}<input data-f="psearch" placeholder="Nome, e-mail ou área" value="${esc(UI.psearch)}"></label>
+      ${series ? `<button class="btn primary" data-a="add-enroll">${ic('plus')} Adicionar inscrito</button>` : `<button class="btn ghost" data-a="grid" data-mid="${ms[0]?.id || ''}">${ic('grid')} Editar presenças</button>`}
+    </div>
+  </div>
+  ${jornada ? `<div class="bulk"><b>${selCount ? plural(selCount, 'inscrito marcado', 'inscritos marcados') : 'Marque inscritos para alterar a seleção em massa'}</b>
+     <button class="btn sm primary" data-a="bulk-select" ${selCount ? '' : 'disabled'}>${ic('check')} Marcar como Selecionado</button>
+     <button class="btn sm ghost" data-a="bulk-unselect" ${selCount ? '' : 'disabled'}>Desmarcar seleção</button>
+     ${selCount ? `<button class="btn sm quiet" data-a="clear-checks">Limpar</button>` : ''}
+     <span class="muted" style="margin-left:auto;font-size:12.5px">Só selecionados contam na participação e frequência.</span></div>` : ''}
+  <div class="plist-wrap"><div class="plist">${head}${body || `<div class="empty" style="margin-top:4px"><h3>Ninguém neste filtro</h3><p class="muted">${rows.length ? 'Escolha outro filtro.' : series ? 'Adicione inscritos ou importe a lista.' : 'Importe o relatório de presença do Teams.'}</p></div>`}</div></div>
+  <div class="legend" style="margin-top:12px"><span><span class="pc P">P</span> presença (≥ ${S().presencePct}%)</span><span><span class="pc H">½</span> parcial (não conta)</span><span><span class="pc A">·</span> falta</span><span><span class="pc F"></span> encontro futuro</span></div>`;
+}
+
+/* Encontros */
+function meetingStats(ev, m) {
+  const ids = countedIds(ev);
+  let P = 0, H = 0;
+  ids.forEach(pid => { const s = mStat(ev, m, pid); if (s === 'P') P++; else if (s === 'H') H++; });
+  return { n: ids.length, P, H, A: ids.length - P - H, pct: ids.length && isPast(m) ? P / ids.length * 100 : null, reg: hasAtt(ev, m) };
+}
+function chartSVG(ev) {
+  const pts = sortedMeetings(ev).filter(isPast).map(m => ({ m, s: meetingStats(ev, m) })).filter(x => x.s.reg && x.s.pct != null);
+  if (pts.length < 1) return `<p class="muted" style="margin:16px 0 4px">O gráfico aparece quando houver encontros realizados com presença registrada.</p>`;
+  const W = 820, H = 220, L = 40, R = 16, Tp = 16, B = 34, w = W - L - R, h = H - Tp - B;
+  const x = i => L + (pts.length === 1 ? w / 2 : i * w / (pts.length - 1)), y = v => Tp + h - v / 100 * h;
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.s.pct).toFixed(1)}`).join(' ');
+  const area = line + ` L${x(pts.length - 1).toFixed(1)},${Tp + h} L${x(0).toFixed(1)},${Tp + h} Z`;
+  const meta = S().approvalPct;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Frequência por encontro">
+    ${[0, 25, 50, 75, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e2da"/><text x="${L - 8}" y="${y(v)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="#646459">${v}%</text>`).join('')}
+    <line x1="${L}" x2="${W - R}" y1="${y(meta)}" y2="${y(meta)}" stroke="#e56813" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <text x="${W - R}" y="${y(meta) - 8}" text-anchor="end" font-size="11" font-weight="700" fill="#b54c04">meta ${meta}%</text>
+    <path d="${area}" fill="#004254" opacity=".08"/>
+    <path d="${line}" fill="none" stroke="#004254" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.s.pct)}" r="5" fill="#fff" stroke="#004254" stroke-width="2.5"><title>${fmtDY(p.m.date)}: ${pct(p.s.pct)} (${p.s.P} de ${p.s.n})</title></circle>
+      <text x="${x(i)}" y="${y(p.s.pct) - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="#002532">${Math.round(p.s.pct)}%</text>
+      <text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#646459">${fmtD(p.m.date)}</text>`).join('')}
+  </svg>`;
+}
+function meetingsTab(ev) {
+  const ms = sortedMeetings(ev), series = isSeries(ev);
+  const cards = ms.map((m, i) => {
+    const d = parseISO(m.date), s = meetingStats(ev, m), past = isPast(m);
+    const tot = Math.max(1, s.n);
+    return `<article class="mcard ${past ? '' : 'future'}">
+      <div class="dblock"><b>${pad(d.getDate())}</b><span>${MES[d.getMonth()]}</span></div>
+      <div class="minfo"><b>${series ? `Encontro ${i + 1}` : 'Encontro único'} · ${DOW[d.getDay()]}</b>
+        <span>${ic('clock')} ${m.start}–${m.end} · ${fmtDur(durOf(m))} ${past ? '' : '<span class="badge info">Futuro</span>'}</span>
+        <span>${past ? (s.reg ? `<span class="reg yes">${ic('check')} Presença registrada</span>` : `<span class="reg no">${ic('alert')} Sem presença registrada</span>`) : 'Aguardando realização'}</span></div>
+      <div class="mbar">${past && s.reg ? `<div class="sbar" aria-hidden="true"><i style="width:${s.P / tot * 100}%;background:#246b4e"></i><i style="width:${s.H / tot * 100}%;background:#fc8535"></i><i style="width:${s.A / tot * 100}%;background:#bcbbb5"></i></div>
+        <div class="slegend"><span><b>${s.P}</b> presentes</span><span><b>${s.H}</b> parciais</span><span><b>${series ? s.A : 0}</b> ausentes</span>${series ? `<span>base: ${s.n} ${ev.type === 'jornada' ? 'selecionados' : 'inscritos'}</span>` : ''}</div>`
+        : `<div class="sbar"></div><div class="slegend">${past ? 'Importe o relatório do Teams ou registre manualmente.' : 'Sem dados até a data do encontro.'}</div>`}</div>
+      <div class="mpct">${series ? pct(past && s.reg ? s.pct : null) : (past && s.reg ? s.P : '—')}<div class="muted" style="font-size:11px;font-weight:600">${series ? 'presença' : 'presentes'}</div></div>
+      <div class="mact">
+        <button class="btn xs ghost" data-a="import-teams" data-mid="${m.id}">${ic('upload')} Importar Teams</button>
+        <button class="btn xs ghost" data-a="grid" data-mid="${m.id}">${ic('grid')} Presenças</button>
+        <button class="icon-btn" style="width:30px;height:30px" data-a="edit-meeting" data-mid="${m.id}" aria-label="Editar encontro">${ic('edit')}</button>
+        ${series ? `<button class="icon-btn" style="width:30px;height:30px" data-a="delete-meeting" data-mid="${m.id}" aria-label="Excluir encontro">${ic('trash')}</button>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  return `
+  ${series ? `<div class="chart-card"><div class="toolbar" style="margin:0"><div><h3>Frequência por encontro</h3><div class="muted" style="font-size:12.5px">% de ${ev.type === 'jornada' ? 'selecionados' : 'inscritos'} com presença válida em cada encontro realizado</div></div>
+    <div class="legend"><span><i style="background:#004254"></i>% de presença</span><span><i style="background:#e56813"></i>meta de aprovação</span></div></div>${chartSVG(ev)}</div>` : ''}
+  <div class="toolbar"><h3 style="font-size:16px">${plural(ms.length, 'encontro', 'encontros')} · ${fmtDur(ms.reduce((a, m) => a + durOf(m), 0))} no total</h3>
+    ${series ? `<button class="btn primary" data-a="add-meeting">${ic('plus')} Encontro</button>` : ''}</div>
+  <div class="mlist">${cards || '<div class="empty"><h3>Nenhum encontro</h3></div>'}</div>`;
+}
+function importsTab(ev) {
+  const list = C().imports.filter(i => i.eventId === ev.id).sort((a, b) => b.at.localeCompare(a.at));
+  if (!list.length) return `<div class="empty"><h3>Nenhuma importação ainda</h3><p class="muted">As listas de inscritos e os relatórios do Teams importados aparecem aqui, com opção de desfazer.</p><button class="btn primary" data-a="open-import" data-ev="${ev.id}">${ic('upload')} Importar planilha</button></div>`;
+  return `<div class="ilist">${list.map(i => {
+    const m = ev.meetings.find(x => x.id === i.meetingId);
+    return `<article class="icard ${i.undone ? 'undone' : ''}">
+      <span class="ii">${ic(i.kind === 'enroll' ? 'users' : 'file')}</span>
+      <div style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(i.file)}</b>
+        <span class="muted" style="font-size:12.5px">${fmtDT(i.at)} · ${i.kind === 'enroll' ? 'Lista de inscritos' : 'Presença Teams'}${m ? ' · encontro de ' + fmtD(m.date) : i.meetingId ? ' · encontro removido' : ''}</span></div>
+      <div class="num"><b>${i.imported}</b><span>importados</span></div>
+      <div class="num"><b>${i.created}</b><span>novas pessoas</span></div>
+      <div class="num"><b>${i.ignored}</b><span>ignorados</span></div>
+      <div class="iact">${i.undone ? `<span class="badge mute">Desfeita em ${fmtDT(i.undoneAt)}</span>` : `<button class="btn sm ghost" data-a="undo-import" data-id="${i.id}">${ic('undo')} Desfazer</button>`}</div>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- Modais ---------- */
+let MODAL = null;
+function openModal(m) { MODAL = m; renderModal(); setTimeout(() => { const f = $('#modal-root [data-autofocus]') || $('#modal-root input:not([type=checkbox]):not([type=file])'); f && f.focus(); }, 30); }
+function closeModal() { MODAL = null; $('#modal-root').innerHTML = ''; }
+function renderModal() {
+  if (!MODAL) return;
+  const scroll = $('#modal-root .overlay')?.scrollTop || 0;
+  const listScroll = $('#modal-root .mtable')?.scrollTop || 0;
+  const html = { series: seriesModal, single: singleModal, presence: presenceModal, grid: gridModal, meeting: meetingModal, enroll: enrollModal, import: importModal, settings: settingsModal, community: communityModal }[MODAL.kind]();
+  $('#modal-root').innerHTML = `<div class="overlay" data-a="overlay"><div class="modal ${MODAL.size || ''}" role="dialog" aria-modal="true" aria-labelledby="m-title">${html}</div></div>`;
+  $('#modal-root .overlay').scrollTop = scroll;
+  const mt = $('#modal-root .mtable'); if (mt) mt.scrollTop = listScroll;
+}
+const mHead = (title, sub) => `<div class="m-head"><div><h2 id="m-title">${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><button class="icon-btn" data-a="close" aria-label="Fechar">${ic('x')}</button></div>`;
+const errBox = errs => errs && errs.length ? `<div class="errors" role="alert"><b>Revise antes de salvar:</b><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : '';
+
+function confirmDlg(msg, okLabel = 'Confirmar', danger = true, title = 'Confirmar ação') {
+  return new Promise(res => {
+    const root = $('#confirm-root');
+    root.innerHTML = `<div class="overlay" style="z-index:60;align-items:center"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="c-title" style="max-width:440px">
+      <div class="m-head"><div><h2 id="c-title">${title}</h2></div></div>
+      <div class="m-body"><p style="margin:0">${msg}</p></div>
+      <div class="m-foot" style="justify-content:flex-end"><button class="btn ghost" id="c-no">Cancelar</button><button class="btn ${danger ? 'danger' : 'primary'}" id="c-yes">${okLabel}</button></div></div></div>`;
+    const done = v => { root.innerHTML = ''; res(v); };
+    $('#c-no').onclick = () => done(false); $('#c-yes').onclick = () => done(true); $('#c-yes').focus();
+  });
+}
+function toast(msg, err) {
+  const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
+  $('#toast').appendChild(t); setTimeout(() => t.remove(), 3800);
+}
+
+/* Cadastro de capacitação / jornada */
+function openSeries(type, ev) {
+  const d = ev ? JSON.parse(JSON.stringify(ev)) : { type, name: '', facilitator: '', startDate: '', endDate: '', defStart: '19:00', defEnd: '21:00', meetings: [] };
+  const base = d.startDate || (d.meetings[0]?.date) || todayISO();
+  openModal({ kind: 'series', size: 'lg', d, isNew: !ev, commId: DB.activeId, cal: base.slice(0, 7), repeat: { open: false, from: d.startDate || todayISO(), to: d.endDate || '', days: [] }, errors: [] });
+}
+function seriesModal() {
+  const { d, isNew, cal, repeat, errors } = MODAL, T = TYPES[d.type];
+  const ms = sortedMeetings(d);
+  const [cy, cm] = cal.split('-').map(Number);
+  const first = new Date(cy, cm - 1, 1), daysIn = new Date(cy, cm, 0).getDate();
+  const inMonth = ms.filter(m => m.date.startsWith(cal)).length;
+  const cells = [];
+  for (let i = 0; i < first.getDay(); i++) cells.push('<span class="cday out"></span>');
+  const today = todayISO();
+  for (let day = 1; day <= daysIn; day++) {
+    const iso = `${cal}-${pad(day)}`;
+    const n = ms.filter(m => m.date === iso).length;
+    const inP = d.startDate && iso >= d.startDate && iso <= (d.endDate || d.startDate);
+    cells.push(`<button class="cday ${n ? 'mk' : inP ? 'inp' : ''} ${iso === today ? 'today' : ''}" data-a="cal-day" data-d="${iso}" aria-pressed="${!!n}" aria-label="${day} de ${MESL[cm - 1]}${n ? ', ' + n + ' encontro(s)' : ''}">${day}${n > 1 ? `<span class="x">${n}</span>` : ''}</button>`);
+  }
+  const total = ms.reduce((a, m) => a + durOf(m), 0);
+  const bad = new Set(validateMeetings(d).badIds);
+  const comms = DB.order.map(id => DB.communities[id]);
+  return `${mHead(isNew ? T.novo.replace('+ ', '') : 'Editar ' + T.label.toLowerCase(), 'Defina os dados, o período e os encontros. Clique nos dias do calendário para incluir ou remover encontros.')}
+  <div class="m-body">
+    <div class="fgrid">
+      <div class="field s3"><label for="f-name">Nome <span class="req">*</span></label><input id="f-name" data-m="name" value="${esc(d.name)}" data-autofocus></div>
+      <div class="field"><label for="f-fac">${d.type === 'jornada' ? 'Instrutor' : 'Facilitador / instrutor'}</label><input id="f-fac" data-m="facilitator" value="${esc(d.facilitator)}"></div>
+      <div class="field s1"><label for="f-comm">Comunidade</label><select id="f-comm" data-m="commId" ${isNew ? '' : 'disabled'}>${comms.map(c => `<option value="${c.id}" ${c.id === MODAL.commId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field s1"><label for="f-sd">Início <span class="req">*</span></label><input id="f-sd" type="date" data-m="startDate" data-rerender value="${esc(d.startDate)}"></div>
+      <div class="field s1"><label for="f-ed">Término</label><input id="f-ed" type="date" data-m="endDate" data-rerender value="${esc(d.endDate)}"></div>
+      <div class="field s1"><label for="f-hs">Horário padrão início <span class="req">*</span></label><input id="f-hs" type="time" data-m="defStart" value="${esc(d.defStart)}"></div>
+      <div class="field s1"><label for="f-he">Horário padrão término <span class="req">*</span></label><input id="f-he" type="time" data-m="defEnd" value="${esc(d.defEnd)}"></div>
+    </div>
+    <div class="editor">
+      <div class="cal">
+        <div class="cal-h"><button class="icon-btn" data-a="cal-move" data-n="-1" aria-label="Mês anterior">${ic('back')}</button>
+          <div><b>${MESL[cm - 1]} ${cy}</b><small>${plural(inMonth, 'encontro', 'encontros')} no mês</small></div>
+          <button class="icon-btn" data-a="cal-move" data-n="1" aria-label="Próximo mês">${ic('next')}</button></div>
+        <div class="cal-g">${DOW.map(w => `<span class="dw">${w.slice(0, 3)}</span>`).join('')}${cells.join('')}</div>
+        <div class="cal-leg"><span><i style="background:#004254"></i>encontro</span><span><i style="background:#e2ecee"></i>período do evento</span></div>
+      </div>
+      <div>
+        <div class="ed-tools">
+          <button class="btn sm ghost" data-a="m-add">${ic('plus')} Adicionar encontro</button>
+          <button class="btn sm ghost" data-a="apply-default">${ic('clock')} Aplicar horário padrão a todos</button>
+          <button class="btn sm ${repeat.open ? 'primary' : 'ghost'}" data-a="toggle-repeat">${ic('repeat')} Repetir semanalmente</button>
+        </div>
+        ${repeat.open ? `<div class="repeat">
+          <div class="field s1" style="min-width:140px"><label for="r-from">De</label><input id="r-from" type="date" data-r="from" value="${esc(repeat.from)}"></div>
+          <div class="field s1" style="min-width:140px"><label for="r-to">Até</label><input id="r-to" type="date" data-r="to" value="${esc(repeat.to)}"></div>
+          <div class="field" style="grid-column:auto"><span style="font-size:12.5px;font-weight:700">Dias da semana</span><div class="wd" role="group" aria-label="Dias da semana">${DOW.map((w, i) => `<label class="${repeat.days.includes(i) ? 'on' : ''}"><input type="checkbox" data-a="rep-day" data-i="${i}" ${repeat.days.includes(i) ? 'checked' : ''}>${w.slice(0, 3)}</label>`).join('')}</div></div>
+          <button class="btn sm primary" data-a="repeat-apply">Gerar encontros</button>
+        </div>` : ''}
+        <div class="mtable">
+          <div class="mrow head"><span>#</span><span>Data</span><span>Início</span><span>Término</span><span>Duração</span><span></span></div>
+          ${ms.map((m, i) => `<div class="mrow ${bad.has(m.id) ? 'bad' : ''}">
+            <span class="idx">${i + 1}</span>
+            <input type="date" aria-label="Data do encontro ${i + 1}" data-mm="date" data-mid="${m.id}" value="${m.date}">
+            <input type="time" aria-label="Início do encontro ${i + 1}" data-mm="start" data-mid="${m.id}" value="${m.start}">
+            <input type="time" aria-label="Término do encontro ${i + 1}" data-mm="end" data-mid="${m.id}" value="${m.end}">
+            <span class="dur">${durOf(m) ? fmtDur(durOf(m)) : '—'}</span>
+            <button class="icon-btn" style="width:32px;height:32px" data-a="m-remove" data-mid="${m.id}" aria-label="Remover encontro ${i + 1}">${ic('trash')}</button></div>`).join('') || '<p class="muted" style="padding:10px">Nenhum encontro ainda. Clique nos dias do calendário, use “Repetir semanalmente” ou “+ Adicionar encontro”.</p>'}
+        </div>
+      </div>
+    </div>
+    ${errBox(errors)}
+  </div>
+  <div class="m-foot"><div class="totals"><div><b>${ms.length}</b><span>encontros</span></div><div><b>${fmtDur(total)}</b><span>carga horária total</span></div></div>
+    <div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-series">${isNew ? 'Criar ' + T.label.toLowerCase() : 'Salvar alterações'}</button></div></div>`;
+}
+function validateMeetings(d) {
+  const errs = [], badIds = [], seen = {};
+  sortedMeetings(d).forEach(m => {
+    const k = m.date + '|' + m.start;
+    if (!m.date || toMin(m.start) == null || toMin(m.end) == null) { errs.push(`Encontro ${m.date ? fmtD(m.date) : 'sem data'}: data e horários são obrigatórios.`); badIds.push(m.id); }
+    else if (toMin(m.end) <= toMin(m.start)) { errs.push(`Encontro de ${fmtD(m.date)}: o término precisa ser depois do início.`); badIds.push(m.id); }
+    if (seen[k]) { errs.push(`Encontro duplicado em ${fmtD(m.date)} às ${m.start}.`); badIds.push(m.id); }
+    seen[k] = true;
+    if (d.startDate && m.date && (m.date < d.startDate || (d.endDate && m.date > d.endDate))) { errs.push(`Encontro de ${fmtD(m.date)} está fora do período do evento.`); badIds.push(m.id); }
+  });
+  return { errs, badIds };
+}
+function existingAttCount(mid) {
+  const ev = MODAL?.d?.id ? C().events.find(e => e.id === MODAL.d.id) : null;
+  return ev ? Object.values(ev.attendance[mid] || {}).filter(v => v > 0).length : 0;
+}
+async function removeDraftMeetings(ids) {
+  const withAtt = ids.reduce((a, id) => a + existingAttCount(id), 0);
+  if (withAtt && !(await confirmDlg(`Este encontro já tem <b>${plural(withAtt, 'presença registrada', 'presenças registradas')}</b>. Ao salvar, essas presenças serão apagadas. Deseja remover?`, 'Remover encontro'))) return;
+  MODAL.d.meetings = MODAL.d.meetings.filter(m => !ids.includes(m.id));
+  renderModal();
+}
+function saveSeries() {
+  const { d } = MODAL;
+  const errs = [];
+  if (!d.name.trim()) errs.push('Informe o nome.');
+  if (!d.startDate) errs.push('Informe a data de início.');
+  if (d.endDate && d.startDate && d.endDate < d.startDate) errs.push('A data de término precisa ser igual ou posterior ao início.');
+  if (toMin(d.defStart) == null || toMin(d.defEnd) == null) errs.push('Os horários padrão de início e término são obrigatórios.');
+  else if (toMin(d.defEnd) <= toMin(d.defStart)) errs.push('O horário padrão de término precisa ser depois do início.');
+  if (!d.meetings.length) errs.push('Inclua ao menos um encontro.');
+  errs.push(...[...new Set(validateMeetings(d).errs)]);
+  if (errs.length) { MODAL.errors = errs; renderModal(); return; }
+  const comm = DB.communities[MODAL.commId];
+  if (MODAL.isNew) {
+    const ev = normalizeEvent({ id: 'e_' + uid(), type: d.type, name: d.name.trim(), facilitator: d.facilitator.trim(), startDate: d.startDate, endDate: d.endDate, defStart: d.defStart, defEnd: d.defEnd, meetings: d.meetings, enrollments: [], attendance: {}, cancelled: false });
+    comm.events.push(ev);
+    DB.activeId = comm.id; UI.cat = d.type; UI.eventId = ev.id; UI.tab = 'participantes'; UI.filter = 'todos';
+  } else {
+    const ev = comm.events.find(e => e.id === d.id);
+    Object.assign(ev, { name: d.name.trim(), facilitator: d.facilitator.trim(), startDate: d.startDate, endDate: d.endDate, defStart: d.defStart, defEnd: d.defEnd, meetings: d.meetings });
+    const keep = new Set(d.meetings.map(m => m.id));
+    Object.keys(ev.attendance).forEach(mid => { if (!keep.has(mid)) delete ev.attendance[mid]; });
+  }
+  save(); closeModal(); render(); toast(MODAL?.isNew === false ? 'Alterações salvas.' : 'Evento salvo.');
+}
+
+/* Cadastro de meetup / onboarding / fórum */
+function openSingle(type, ev) {
+  const m = ev?.meetings[0];
+  const d = ev ? { id: ev.id, type: ev.type, name: ev.name, theme: ev.theme || '', date: m?.date || '', start: m?.start || '19:00', end: m?.end || '20:00', facilitator: ev.facilitator || '', manualTotal: ev.manualTotal ?? '', cancelled: !!ev.cancelled }
+    : { type, name: '', theme: '', date: '', start: '19:00', end: '20:00', facilitator: '', manualTotal: '', cancelled: false };
+  openModal({ kind: 'single', size: 'md', d, isNew: !ev, errors: [] });
+}
+function singleModal() {
+  const { d, isNew, errors } = MODAL, T = TYPES[d.type];
+  const respLabel = d.type === 'meetup' ? 'Palestrante(s)' : 'Responsável(is)';
+  return `${mHead(isNew ? T.novo.replace('+ ', '') : 'Editar ' + T.label.toLowerCase(), 'Sem inscrição: os participantes vêm do relatório do Teams (regra de ' + S().presencePct + '%) ou do total informado.')}
+  <div class="m-body"><div class="fgrid">
+    <div class="field s6"><label for="s-name">${d.type === 'meetup' ? 'Nome ou tema' : 'Nome'} <span class="req">*</span></label><input id="s-name" data-m="name" value="${esc(d.name)}" data-autofocus></div>
+    <div class="field s6"><label for="s-theme">${d.type === 'meetup' ? 'Tema / pauta' : 'Pauta resumida'}</label><textarea id="s-theme" data-m="theme">${esc(d.theme)}</textarea></div>
+    <div class="field"><label for="s-date">Data <span class="req">*</span></label><input id="s-date" type="date" data-m="date" value="${esc(d.date)}"></div>
+    <div class="field"><label for="s-st">Início</label><input id="s-st" type="time" data-m="start" value="${esc(d.start)}"></div>
+    <div class="field"><label for="s-en">Término</label><input id="s-en" type="time" data-m="end" value="${esc(d.end)}"></div>
+    <div class="field s3"><label for="s-resp">${respLabel}</label><input id="s-resp" data-m="facilitator" value="${esc(d.facilitator)}"></div>
+    <div class="field s3"><label for="s-tot">Total de participantes (manual)</label><input id="s-tot" type="number" min="0" data-m="manualTotal" value="${esc(d.manualTotal)}"><span class="hint">Usado só enquanto não houver relatório do Teams importado.</span></div>
+    ${isNew ? '' : `<label class="field s6" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" data-mc="cancelled" ${d.cancelled ? 'checked' : ''}> <span><b>Evento cancelado</b><br><span class="hint">Sai de todos os indicadores da comunidade.</span></span></label>`}
+  </div>${errBox(errors)}</div>
+  <div class="m-foot"><span class="muted" style="font-size:12.5px">Um único encontro é criado e mantido automaticamente com esta data e horário.</span>
+    <div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-single">${isNew ? 'Criar ' + T.label.toLowerCase() : 'Salvar'}</button></div></div>`;
+}
+function saveSingle() {
+  const { d } = MODAL, errs = [];
+  if (!d.name.trim()) errs.push('Informe o nome ou tema.');
+  if (!d.date) errs.push('Informe a data.');
+  if (toMin(d.start) == null || toMin(d.end) == null) errs.push('Informe os horários de início e término (necessários para a regra de presença).');
+  else if (toMin(d.end) <= toMin(d.start)) errs.push('O término precisa ser depois do início.');
+  if (d.manualTotal !== '' && (isNaN(+d.manualTotal) || +d.manualTotal < 0)) errs.push('O total manual precisa ser um número positivo.');
+  if (errs.length) { MODAL.errors = errs; renderModal(); return; }
+  const comm = C();
+  const fields = { name: d.name.trim(), theme: d.theme.trim(), facilitator: d.facilitator.trim(), startDate: d.date, endDate: d.date, defStart: d.start, defEnd: d.end, manualTotal: d.manualTotal === '' ? null : +d.manualTotal, cancelled: !!d.cancelled };
+  if (MODAL.isNew) {
+    const ev = normalizeEvent({ id: 'e_' + uid(), type: d.type, ...fields, meetings: [{ id: 'm_' + uid(), date: d.date, start: d.start, end: d.end }], enrollments: [], attendance: {} });
+    comm.events.push(ev); UI.cat = d.type;
+  } else {
+    const ev = comm.events.find(e => e.id === d.id);
+    Object.assign(ev, fields);
+    const mid = ev.meetings[0]?.id || 'm_' + uid();
+    ev.meetings = [{ id: mid, date: d.date, start: d.start, end: d.end }];
+    Object.keys(ev.attendance).forEach(k => { if (k !== mid) delete ev.attendance[k]; });
+  }
+  save(); closeModal(); render(); toast('Evento salvo.');
+}
+
+/* Presença de uma pessoa (minutos por encontro) */
+function presenceModal() {
+  const ev = curEvent(), p = person(MODAL.pid), ms = sortedMeetings(ev);
+  return `${mHead('Presença de ' + esc(p.name), esc(p.email) + ' · minutos em cada encontro (presença com ≥ ' + S().presencePct + '% da duração)')}
+  <div class="m-body"><div class="gridrows">
+    ${ms.map(m => { const v = MODAL.vals[m.id] ?? 0; const s = v <= 0 ? 'A' : v / (durOf(m) || 1) * 100 >= S().presencePct ? 'P' : 'H'; return `<div class="grow">
+      <div><b>${fmtDY(m.date)}</b> <span class="muted" style="font-size:12.5px">· ${m.start}–${m.end} · ${durOf(m)} min ${isPast(m) ? '' : '<span class="badge info">Futuro</span>'}</span></div>
+      <input type="number" min="0" max="${durOf(m) * 2}" aria-label="Minutos em ${fmtD(m.date)}" data-pv="${m.id}" value="${Math.round(v)}">
+      <span class="pc ${s}">${{ P: 'P', H: '½', A: '·' }[s]}</span>
+      <div class="actions"><button class="btn xs ghost" data-a="pv-full" data-mid="${m.id}">Integral</button><button class="btn xs ghost" data-a="pv-zero" data-mid="${m.id}">Falta</button></div></div>`; }).join('')}
+  </div></div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-presence">Salvar presença</button></div></div>`;
+}
+/* Grade de presenças de um encontro */
+function gridModal() {
+  const ev = curEvent(), m = ev.meetings.find(x => x.id === MODAL.mid);
+  const ids = [...new Set([...(isSeries(ev) ? ev.enrollments.map(e => e.personId) : []), ...Object.keys(MODAL.vals)])].filter(pid => person(pid))
+    .sort((a, b) => person(a).name.localeCompare(person(b).name, 'pt-BR'));
+  return `${mHead('Presenças · ' + fmtDY(m.date), `${m.start}–${m.end} · ${durOf(m)} min · presença com ≥ ${Math.ceil(durOf(m) * S().presencePct / 100)} min`)}
+  <div class="m-body">
+    <div class="toolbar" style="margin:0"><span class="muted" style="font-size:13px">${plural(ids.length, 'pessoa', 'pessoas')}${ev.type === 'jornada' ? ' (inscritos e não selecionados aparecem, mas só selecionados contam)' : ''}</span>
+      <button class="btn sm primary" data-a="g-all">${ic('check')} Marcar todos com presença integral</button></div>
+    <div class="gridrows">${ids.map(pid => { const p = person(pid), v = MODAL.vals[pid] ?? 0; const s = v <= 0 ? 'A' : v / (durOf(m) || 1) * 100 >= S().presencePct ? 'P' : 'H'; return `<div class="grow">
+      <div class="who"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><div style="min-width:0"><b>${esc(p.name)}</b><span>${esc(p.email)}${isSeries(ev) && !enrollOf(ev, pid) ? ' · fora da lista' : ''}</span></div></div>
+      <input type="number" min="0" aria-label="Minutos de ${esc(p.name)}" data-gv="${pid}" value="${Math.round(v)}">
+      <span class="pc ${s}">${{ P: 'P', H: '½', A: '·' }[s]}</span>
+      <div class="actions"><button class="btn xs ghost" data-a="g-full" data-pid="${pid}">Integral</button><button class="btn xs ghost" data-a="g-zero" data-pid="${pid}">Falta</button></div></div>`; }).join('') || '<p class="muted">Ninguém para registrar. Importe o relatório do Teams.</p>'}</div>
+  </div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-grid">Salvar presenças</button></div></div>`;
+}
+/* Editar / novo encontro */
+function meetingModal() {
+  const { d, errors } = MODAL;
+  return `${mHead(MODAL.isNew ? 'Novo encontro' : 'Editar encontro', 'O encontro precisa estar dentro do período do evento.')}
+  <div class="m-body"><div class="fgrid">
+    <div class="field"><label for="e-d">Data</label><input id="e-d" type="date" data-m="date" value="${esc(d.date)}" data-autofocus></div>
+    <div class="field"><label for="e-s">Início</label><input id="e-s" type="time" data-m="start" value="${esc(d.start)}"></div>
+    <div class="field"><label for="e-e">Término</label><input id="e-e" type="time" data-m="end" value="${esc(d.end)}"></div>
+  </div>${errBox(errors)}</div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-meeting">Salvar</button></div></div>`;
+}
+/* Adicionar inscrito */
+function enrollModal() {
+  const ev = curEvent(), { d, errors } = MODAL;
+  const e = normEmail(d.email), found = validEmail(e) ? findPersonByEmail(C(), e) : null, already = found && enrollOf(ev, found.id);
+  return `${mHead('Adicionar inscrito', 'Busque pelo e-mail. Se a pessoa já existir na comunidade, o cadastro é reaproveitado.')}
+  <div class="m-body"><div class="fgrid">
+    <div class="field s6"><label for="n-email">E-mail <span class="req">*</span></label><input id="n-email" type="email" data-m="email" data-rerender-live value="${esc(d.email)}" data-autofocus autocomplete="off"></div>
+    ${found ? `<div class="field s6"><div class="found">${ic('check')}<div><b>${esc(found.name)}</b><div class="muted" style="font-size:12.5px">${esc(found.email)} · ${esc(found.area || 'sem área')} — cadastro existente será reaproveitado</div></div></div>
+      ${already ? '<div class="errors" style="margin-top:8px">Esta pessoa já está inscrita neste evento.</div>' : ''}</div>`
+      : `<div class="field s3"><label for="n-name">Nome</label><input id="n-name" data-m="name" value="${esc(d.name)}"></div><div class="field s3"><label for="n-area">Área</label><input id="n-area" data-m="area" value="${esc(d.area)}"></div>`}
+    ${ev.type === 'jornada' ? `<div class="field s3"><label for="n-st">Status</label><select id="n-st" data-m="status"><option ${d.status === 'Inscrito' ? 'selected' : ''}>Inscrito</option><option ${d.status === 'Selecionado' ? 'selected' : ''}>Selecionado</option></select></div>` : ''}
+  </div>${errBox(errors)}</div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-enroll" ${already ? 'disabled' : ''}>Adicionar</button></div></div>`;
+}
+/* Importar planilha */
+function importModal() {
+  const c = C(), { d, errors } = MODAL;
+  const ev = c.events.find(e => e.id === d.eventId);
+  const evs = c.events.filter(e => !e.cancelled || e.id === d.eventId);
+  const series = ev && isSeries(ev);
+  const ms = ev ? sortedMeetings(ev) : [];
+  return `${mHead('Importar planilha', 'CSV, TSV ou XLSX. Pessoas são identificadas pelo e-mail, sem duplicar. Toda importação pode ser desfeita.')}
+  <div class="m-body"><div class="fgrid">
+    <div class="field s6"><label for="i-ev">Evento</label><select id="i-ev" data-m="eventId" data-rerender><option value="">Escolha o evento…</option>
+      ${TYPE_ORDER.map(t => { const g = evs.filter(e => e.type === t); return g.length ? `<optgroup label="${TYPES[t].plural}">${g.map(e => `<option value="${e.id}" ${e.id === d.eventId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></div>
+    ${ev ? `<div class="field s6"><span style="font-size:12.5px;font-weight:700">O que você está importando?</span><div class="seg">
+      ${series ? `<label class="${d.kind === 'enroll' ? 'on' : ''}"><input type="radio" name="kind" data-kind="enroll" ${d.kind === 'enroll' ? 'checked' : ''}> ${ic('users')} Lista de inscritos</label>` : ''}
+      <label class="${d.kind === 'teams' ? 'on' : ''}"><input type="radio" name="kind" data-kind="teams" ${d.kind === 'teams' ? 'checked' : ''}> ${ic('file')} Relatório de presença do Teams</label></div></div>
+    ${d.kind === 'teams' ? `<div class="field s6"><label for="i-m">Encontro</label><select id="i-m" data-m="meetingId">${ms.map((m, i) => `<option value="${m.id}" ${m.id === d.meetingId ? 'selected' : ''}>${series ? `Encontro ${i + 1} · ` : ''}${fmtDY(m.date)} · ${m.start}–${m.end}${hasAtt(ev, m) ? ' · já tem presença' : ''}${isPast(m) ? '' : ' · futuro'}</option>`).join('')}</select>
+      <span class="hint">Colunas reconhecidas: nome, e-mail (ou Participant ID/UPN) e duração (“1h 12m 30s”, “00:45:10” ou minutos). Linhas repetidas da mesma pessoa são somadas.</span></div>`
+      : `<div class="field s6"><span class="hint">Colunas reconhecidas: nome, e-mail, área e status (Inscrito/Selecionado). E-mails já inscritos são ignorados.</span></div>`}
+    <div class="field s6"><label for="i-file">Arquivo</label><div class="drop"><input id="i-file" type="file" accept=".csv,.tsv,.txt,.xlsx" data-file></div></div>` : ''}
+  </div>${errBox(errors)}${MODAL.result ? `<div class="ok-note">${MODAL.result}</div>` : ''}</div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Fechar</button><button class="btn primary" data-a="do-import" ${ev ? '' : 'disabled'}>${ic('upload')} Importar</button></div></div>`;
+}
+function settingsModal() {
+  const { d, errors } = MODAL;
+  return `${mHead('Regras e percentuais', 'Valem para todas as comunidades.')}
+  <div class="m-body"><div class="fgrid">
+    <div class="field s6"><label for="g-p">Presença no encontro (% mínimo da duração)</label><input id="g-p" type="number" min="1" max="100" data-m="presencePct" value="${d.presencePct}"><span class="hint">P = presença · ½ = parcial (não conta) · · = falta</span></div>
+    <div class="field s6"><label for="g-a">Aprovação no evento (% mínimo de frequência)</label><input id="g-a" type="number" min="1" max="100" data-m="approvalPct" value="${d.approvalPct}"></div>
+    <div class="field s6"><label for="g-r">Faltas recorrentes (faltas seguidas)</label><input id="g-r" type="number" min="2" max="20" data-m="recurrentAbsences" value="${d.recurrentAbsences}"></div>
+  </div>${errBox(errors)}</div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-settings">Salvar</button></div></div>`;
+}
+function communityModal() {
+  const { d, errors } = MODAL;
+  return `${mHead('Nova comunidade', 'Cada comunidade tem seus próprios eventos, pessoas, presenças, importações e indicadores.')}
+  <div class="m-body"><div class="field s6"><label for="c-n">Nome da comunidade</label><input id="c-n" data-m="name" value="${esc(d.name)}" data-autofocus></div>${errBox(errors)}</div>
+  <div class="m-foot"><span></span><div class="actions"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn primary" data-a="save-community">Criar</button></div></div>`;
+}
+
+/* ---------- Importação: leitura de arquivos ---------- */
+async function readTable(file) {
+  const buf = await file.arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  if (u8[0] === 0x50 && u8[1] === 0x4b) return readXlsx(buf);
+  let text;
+  if (u8[0] === 0xff && u8[1] === 0xfe) text = new TextDecoder('utf-16le').decode(u8.subarray(2));
+  else if (u8[0] === 0xfe && u8[1] === 0xff) text = new TextDecoder('utf-16be').decode(u8.subarray(2));
+  else {
+    text = new TextDecoder('utf-8').decode(u8);
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    if (text.includes('�')) text = new TextDecoder('windows-1252').decode(u8);
+  }
+  return parseCSV(text);
+}
+function parseCSV(text) {
+  const sample = text.split(/\r?\n/).slice(0, 30).join('\n');
+  const delim = ['\t', ';', ','].map(d => [d, sample.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+    if (ch === '"') q = true;
+    else if (ch === delim) { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.map(r => r.map(c => c.trim()));
+}
+async function readXlsx(buf) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não lê XLSX offline. Salve a planilha como CSV.');
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('Arquivo XLSX inválido.');
+  const n = dv.getUint16(eocd + 10, true); let off = dv.getUint32(eocd + 16, true);
+  const files = {}, td = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    const comp = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true), lho = dv.getUint32(off + 42, true);
+    files[td.decode(u8.subarray(off + 46, off + 46 + nl))] = { comp, csize, lho };
+    off += 46 + nl + el + cl;
+  }
+  const get = async name => {
+    const f = files[name]; if (!f) return null;
+    const start = f.lho + 30 + dv.getUint16(f.lho + 26, true) + dv.getUint16(f.lho + 28, true);
+    const data = u8.subarray(start, start + f.csize);
+    if (f.comp === 0) return td.decode(data);
+    const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    return td.decode(out);
+  };
+  const xml = s => new DOMParser().parseFromString(s, 'application/xml');
+  const strings = [];
+  const ss = await get('xl/sharedStrings.xml');
+  if (ss) [...xml(ss).getElementsByTagName('si')].forEach(si => strings.push([...si.getElementsByTagName('t')].map(t => t.textContent).join('')));
+  const sheet = Object.keys(files).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)))[0];
+  if (!sheet) throw new Error('Nenhuma aba encontrada no XLSX.');
+  const doc = xml(await get(sheet));
+  const colIdx = ref => { const L = ref.replace(/\d+/g, ''); let x = 0; for (const ch of L) x = x * 26 + ch.charCodeAt(0) - 64; return x - 1; };
+  const rows = [];
+  [...doc.getElementsByTagName('row')].forEach(r => {
+    const row = [];
+    [...r.getElementsByTagName('c')].forEach(c => {
+      const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0]?.textContent ?? '';
+      let val = v;
+      if (t === 's') val = strings[+v] ?? '';
+      else if (t === 'inlineStr') val = [...c.getElementsByTagName('t')].map(x => x.textContent).join('');
+      else if (t !== 'str' && t !== 'b' && v !== '' && !isNaN(+v)) val = +v;
+      row[colIdx(c.getAttribute('r') || 'A1')] = val;
+    });
+    rows.push([...row].map(x => x ?? ''));
+  });
+  return rows;
+}
+function parseDuration(v) {
+  if (v == null || v === '') return 0;
+  if (typeof v === 'number') return v < 1 ? v * 1440 : v;
+  const s = String(v).trim().toLowerCase();
+  if (/^\d+([.,]\d+)?$/.test(s)) return parseFloat(s.replace(',', '.'));
+  const hm = s.match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (hm) return hm[3] !== undefined ? +hm[1] * 60 + +hm[2] + +hm[3] / 60 : +hm[1] * 60 + +hm[2];
+  let total = 0, hit = false;
+  s.replace(/(\d+(?:[.,]\d+)?)\s*(horas?|hrs?|hours?|h|minutos?|minutes?|mins?|m|segundos?|seconds?|secs?|seg|s)(?![a-z])/g, (_, n, u) => {
+    const x = parseFloat(n.replace(',', '.')); hit = true;
+    if (u[0] === 'h') total += x * 60; else if (u[0] === 'm') total += x; else total += x / 60;
+    return '';
+  });
+  return hit ? total : 0;
+}
+const norm = s => stripAcc(String(s ?? '')).toLowerCase().trim();
+function findHeader(rows, need) {
+  for (let i = 0; i < Math.min(rows.length, 80); i++) {
+    const r = rows[i].map(norm);
+    const cols = {};
+    for (const [k, re] of Object.entries(need)) { const j = r.findIndex(c => re.test(c)); if (j >= 0) cols[k] = j; }
+    if (cols.email !== undefined || cols.upn !== undefined) return { idx: i, cols };
+  }
+  return null;
+}
+function teamsEntries(rows) {
+  const h = findHeader(rows, { name: /^(nome( completo)?|name|full name|participante|participant)$/, email: /^(e-?mail|endereco de e-?mail|email address)$/, upn: /(participant id|upn|id do participante)/, dur: /(dura|tempo|in-meeting|na reuniao|attendance|time in)/, area: /^(area|departamento|department)$/ });
+  if (!h) throw new Error('Não encontrei a coluna de e-mail no relatório.');
+  if (h.cols.dur === undefined) throw new Error('Não encontrei a coluna de duração no relatório.');
+  const out = {}; let ignored = 0;
+  for (let i = h.idx + 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r.some(c => String(c).trim())) continue;
+    if (/^\d+\.\s/.test(String(r[0]))) break; // próxima seção do relatório do Teams
+    let email = normEmail(r[h.cols.email]);
+    if (!validEmail(email) && h.cols.upn !== undefined) email = normEmail(r[h.cols.upn]);
+    if (!validEmail(email)) { ignored++; continue; }
+    const min = parseDuration(r[h.cols.dur]);
+    const e = out[email] || (out[email] = { email, name: h.cols.name !== undefined ? String(r[h.cols.name] || '').trim() : '', area: h.cols.area !== undefined ? String(r[h.cols.area] || '').trim() : '', minutes: 0 });
+    e.minutes += min;
+  }
+  return { entries: Object.values(out), ignored };
+}
+function enrollEntries(rows) {
+  const h = findHeader(rows, { name: /^(nome( completo)?|name|participante)$/, email: /(e-?mail)/, area: /^(area|departamento|department|setor)$/, status: /^(status|situacao)$/ });
+  if (!h || h.cols.email === undefined) throw new Error('Não encontrei a coluna de e-mail na planilha.');
+  const out = [], seen = new Set(); let ignored = 0;
+  for (let i = h.idx + 1; i < rows.length; i++) {
+    const r = rows[i]; if (!r.some(c => String(c).trim())) continue;
+    const email = normEmail(r[h.cols.email]);
+    if (!validEmail(email) || seen.has(email)) { ignored++; continue; }
+    seen.add(email);
+    out.push({ email, name: h.cols.name !== undefined ? String(r[h.cols.name] || '').trim() : '', area: h.cols.area !== undefined ? String(r[h.cols.area] || '').trim() : '', status: h.cols.status !== undefined && /selecion/i.test(String(r[h.cols.status])) ? 'Selecionado' : 'Inscrito' });
+  }
+  return { entries: out, ignored };
+}
+/* Aplicação das importações (registram tudo o que mudou, para desfazer) */
+function applyAttendanceImport(comm, ev, m, parsed, file) {
+  const rec = { id: 'i_' + uid(), at: new Date().toISOString(), file, eventId: ev.id, meetingId: m.id, kind: 'teams', imported: 0, created: 0, ignored: parsed.ignored, changes: { persons: [], enroll: [], att: [] }, undone: false };
+  const a = ev.attendance[m.id] = ev.attendance[m.id] || {};
+  parsed.entries.forEach(e => {
+    const p = getOrCreatePerson(comm, e, rec.changes.persons);
+    const next = Math.round(e.minutes * 10) / 10;
+    const prev = a[p.id];
+    if (prev === next) { rec.ignored++; return; }
+    rec.changes.att.push({ mid: m.id, pid: p.id, prev: prev ?? null, next });
+    if (next > 0) a[p.id] = next; else delete a[p.id];
+    rec.imported++;
+  });
+  rec.created = rec.changes.persons.length;
+  comm.imports.push(rec);
+  return rec;
+}
+function applyEnrollImport(comm, ev, parsed, file) {
+  const rec = { id: 'i_' + uid(), at: new Date().toISOString(), file, eventId: ev.id, meetingId: null, kind: 'enroll', imported: 0, created: 0, ignored: parsed.ignored, changes: { persons: [], enroll: [], att: [] }, undone: false };
+  parsed.entries.forEach(e => {
+    const p = getOrCreatePerson(comm, e, rec.changes.persons);
+    if (enrollOf(ev, p.id)) { rec.ignored++; return; }
+    ev.enrollments.push({ personId: p.id, status: ev.type === 'jornada' ? e.status : 'Inscrito' });
+    rec.changes.enroll.push(p.id); rec.imported++;
+  });
+  rec.created = rec.changes.persons.length;
+  comm.imports.push(rec);
+  return rec;
+}
+function personReferenced(comm, pid) {
+  return comm.events.some(ev => ev.enrollments.some(e => e.personId === pid) || Object.values(ev.attendance).some(a => a[pid] > 0));
+}
+function undoImport(comm, rec) {
+  const ev = comm.events.find(e => e.id === rec.eventId);
+  let reverted = 0, skipped = 0;
+  if (ev) {
+    rec.changes.att.forEach(c => {
+      const a = ev.attendance[c.mid]; if (!a && c.prev == null) return;
+      const cur = a ? a[c.pid] : undefined;
+      if ((cur ?? null) !== (c.next > 0 ? c.next : null)) { skipped++; return; } // alterado depois: preserva
+      if (c.prev == null) delete a[c.pid]; else (ev.attendance[c.mid] = ev.attendance[c.mid] || {})[c.pid] = c.prev;
+      reverted++;
+    });
+    rec.changes.enroll.forEach(pid => { const before = ev.enrollments.length; ev.enrollments = ev.enrollments.filter(e => e.personId !== pid); if (ev.enrollments.length < before) reverted++; });
+  }
+  rec.changes.persons.forEach(pid => { if (!personReferenced(comm, pid)) delete comm.people[pid]; });
+  rec.undone = true; rec.undoneAt = new Date().toISOString();
+  return { reverted, skipped };
+}
+
+/* ---------- Ações ---------- */
+const A = {
+  community: t => { DB.activeId = t.dataset.id; UI.eventId = null; UI.search = ''; UI.sel.clear(); save(); render(); window.scrollTo(0, 0); },
+  home: () => { UI.eventId = null; render(); },
+  'new-community': () => openModal({ kind: 'community', d: { name: '' }, errors: [] }),
+  'save-community': () => {
+    const n = MODAL.d.name.trim();
+    if (!n) { MODAL.errors = ['Informe o nome.']; return renderModal(); }
+    if (Object.values(DB.communities).some(c => norm(c.name) === norm(n))) { MODAL.errors = ['Já existe uma comunidade com esse nome.']; return renderModal(); }
+    const c = newCommunity(DB, n); DB.activeId = c.id; UI.eventId = null; save(); closeModal(); render();
+  },
+  settings: () => openModal({ kind: 'settings', d: { ...S() }, errors: [] }),
+  'save-settings': () => {
+    const d = MODAL.d, errs = [];
+    ['presencePct', 'approvalPct'].forEach(k => { d[k] = +d[k]; if (!(d[k] >= 1 && d[k] <= 100)) errs.push('Percentuais devem estar entre 1 e 100.'); });
+    d.recurrentAbsences = +d.recurrentAbsences; if (!(d.recurrentAbsences >= 2)) errs.push('Faltas recorrentes: mínimo 2.');
+    if (errs.length) { MODAL.errors = [...new Set(errs)]; return renderModal(); }
+    DB.settings = d; save(); closeModal(); render(); toast('Regras atualizadas. Indicadores recalculados.');
+  },
+  export: () => {
+    const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `community-hub-backup-${todayISO()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  'import-backup': () => $('#backup-file').click(),
+  'reset-demo': async () => {
+    if (!(await confirmDlg('Isso substitui todos os dados atuais pelos dados fictícios de demonstração. Exporte um backup antes, se quiser guardar o que existe.', 'Recarregar demonstração'))) return;
+    DB = seedDemo(); UI.eventId = null; save(); render(); toast('Dados de demonstração carregados.');
+  },
+  cat: t => { UI.cat = t.dataset.t; render(); },
+  'new-event': () => TYPES[UI.cat].series ? openSeries(UI.cat) : openSingle(UI.cat),
+  'open-event': t => { UI.eventId = t.dataset.id; UI.tab = 'participantes'; UI.filter = 'todos'; UI.psearch = ''; UI.sel.clear(); render(); window.scrollTo(0, 0); },
+  back: () => { UI.eventId = null; render(); },
+  'edit-event': () => { const ev = curEvent(); isSeries(ev) ? openSeries(ev.type, ev) : openSingle(ev.type, ev); },
+  'delete-event': async () => {
+    const ev = curEvent();
+    if (!(await confirmDlg(`Excluir <b>${esc(ev.name)}</b>, com seus encontros, inscrições, presenças e histórico de importações?`, 'Excluir evento'))) return;
+    const c = C(); c.events = c.events.filter(e => e.id !== ev.id); c.imports = c.imports.filter(i => i.eventId !== ev.id);
+    Object.keys(c.people).forEach(pid => { if (!personReferenced(c, pid)) delete c.people[pid]; });
+    UI.eventId = null; save(); render(); toast('Evento excluído.');
+  },
+  tab: t => { UI.tab = t.dataset.t; render(); },
+  filter: t => { UI.filter = t.dataset.f; UI.tab = 'participantes'; render(); },
+  'select-all-rows': () => { const ev = curEvent(); ev.enrollments.forEach(e => UI.sel.add(e.personId)); UI.tab = 'participantes'; UI.filter = 'todos'; render(); },
+  check: t => { const pid = t.dataset.pid; t.checked ? UI.sel.add(pid) : UI.sel.delete(pid); render(); },
+  'check-all': t => { const ev = curEvent(); const rows = participantRows(ev).filter(r => r.f[UI.filter] && !r.outside); rows.forEach(r => t.checked ? UI.sel.add(r.pid) : UI.sel.delete(r.pid)); render(); },
+  'clear-checks': () => { UI.sel.clear(); render(); },
+  'bulk-select': () => bulkStatus('Selecionado'),
+  'bulk-unselect': () => bulkStatus('Inscrito'),
+  'add-outsiders': () => { const ev = curEvent(); const o = outsiders(ev); o.forEach(pid => ev.enrollments.push({ personId: pid, status: 'Inscrito' })); save(); render(); toast(plural(o.length, 'pessoa adicionada', 'pessoas adicionadas') + ' aos inscritos.'); },
+  'add-outsider': t => { const ev = curEvent(); if (!enrollOf(ev, t.dataset.pid)) ev.enrollments.push({ personId: t.dataset.pid, status: 'Inscrito' }); save(); render(); toast('Adicionado aos inscritos.'); },
+  'add-enroll': () => { UI.tab = 'participantes'; openModal({ kind: 'enroll', d: { email: '', name: '', area: '', status: 'Inscrito' }, errors: [] }); },
+  'save-enroll': () => {
+    const ev = curEvent(), d = MODAL.d, e = normEmail(d.email);
+    if (!validEmail(e)) { MODAL.errors = ['Informe um e-mail válido.']; return renderModal(); }
+    const existing = findPersonByEmail(C(), e);
+    if (existing && enrollOf(ev, existing.id)) { MODAL.errors = ['Esta pessoa já está inscrita.']; return renderModal(); }
+    if (!existing && !d.name.trim()) { MODAL.errors = ['Informe o nome da nova pessoa.']; return renderModal(); }
+    const p = existing || getOrCreatePerson(C(), { email: e, name: d.name, area: d.area });
+    ev.enrollments.push({ personId: p.id, status: ev.type === 'jornada' ? d.status : 'Inscrito' });
+    save(); closeModal(); render(); toast(existing ? 'Pessoa existente reaproveitada e inscrita.' : 'Nova pessoa cadastrada e inscrita.');
+  },
+  presence: t => { const ev = curEvent(); const vals = {}; ev.meetings.forEach(m => vals[m.id] = (ev.attendance[m.id] || {})[t.dataset.pid] || 0); openModal({ kind: 'presence', size: 'md', pid: t.dataset.pid, vals }); },
+  'pv-full': t => { const m = curEvent().meetings.find(x => x.id === t.dataset.mid); MODAL.vals[m.id] = durOf(m); renderModal(); },
+  'pv-zero': t => { MODAL.vals[t.dataset.mid] = 0; renderModal(); },
+  'save-presence': () => {
+    const ev = curEvent();
+    Object.entries(MODAL.vals).forEach(([mid, v]) => { const a = ev.attendance[mid] = ev.attendance[mid] || {}; v = +v || 0; if (v > 0) a[MODAL.pid] = v; else delete a[MODAL.pid]; });
+    save(); closeModal(); render(); toast('Presença atualizada.');
+  },
+  'remove-person': async t => {
+    const ev = curEvent(), p = person(t.dataset.pid);
+    if (!(await confirmDlg(`Remover <b>${esc(p.name)}</b> deste evento? A inscrição e as presenças dela neste evento serão apagadas. O cadastro da pessoa continua na comunidade se ela participar de outros eventos.`, 'Remover'))) return;
+    ev.enrollments = ev.enrollments.filter(e => e.personId !== p.id);
+    Object.values(ev.attendance).forEach(a => delete a[p.id]);
+    UI.sel.delete(p.id);
+    if (!personReferenced(C(), p.id)) delete C().people[p.id];
+    save(); render(); toast('Participante removido.');
+  },
+  grid: t => { const ev = curEvent(); const mid = t.dataset.mid; if (!mid) return; openModal({ kind: 'grid', size: 'md', mid, vals: { ...(ev.attendance[mid] || {}) } }); },
+  'g-full': t => { const m = curEvent().meetings.find(x => x.id === MODAL.mid); MODAL.vals[t.dataset.pid] = durOf(m); renderModal(); },
+  'g-zero': t => { MODAL.vals[t.dataset.pid] = 0; renderModal(); },
+  'g-all': () => {
+    const ev = curEvent(), m = ev.meetings.find(x => x.id === MODAL.mid);
+    const ids = new Set([...(isSeries(ev) ? countedIds(ev) : []), ...Object.keys(MODAL.vals)]);
+    ids.forEach(pid => MODAL.vals[pid] = durOf(m)); renderModal();
+  },
+  'save-grid': () => {
+    const ev = curEvent(), a = {};
+    Object.entries(MODAL.vals).forEach(([pid, v]) => { v = +v || 0; if (v > 0) a[pid] = v; });
+    ev.attendance[MODAL.mid] = a; save(); closeModal(); render(); toast('Presenças salvas.');
+  },
+  'import-teams': t => { const ev = curEvent(); openModal({ kind: 'import', size: 'md', d: { eventId: ev.id, kind: 'teams', meetingId: t.dataset.mid }, errors: [] }); },
+  'add-meeting': () => {
+    const ev = curEvent(), ms = sortedMeetings(ev);
+    const date = ms.length ? addDays(ms[ms.length - 1].date, 7) : ev.startDate;
+    openModal({ kind: 'meeting', isNew: true, d: { date: ev.endDate && date > ev.endDate ? ev.endDate : date, start: ev.defStart, end: ev.defEnd }, errors: [] });
+  },
+  'edit-meeting': t => { const m = curEvent().meetings.find(x => x.id === t.dataset.mid); openModal({ kind: 'meeting', isNew: false, mid: m.id, d: { ...m }, errors: [] }); },
+  'save-meeting': () => {
+    const ev = curEvent(), d = MODAL.d;
+    const trial = { ...ev, meetings: MODAL.isNew ? [...ev.meetings, { id: '__new', ...d }] : ev.meetings.map(m => m.id === MODAL.mid ? { ...m, ...d } : m) };
+    const errs = [];
+    if (!d.date) errs.push('Informe a data.');
+    errs.push(...new Set(validateMeetings(trial).errs));
+    if (errs.length) { MODAL.errors = errs; return renderModal(); }
+    if (MODAL.isNew) ev.meetings.push({ id: 'm_' + uid(), date: d.date, start: d.start, end: d.end });
+    else Object.assign(ev.meetings.find(m => m.id === MODAL.mid), { date: d.date, start: d.start, end: d.end });
+    if (!isSeries(ev)) { ev.startDate = ev.endDate = d.date; ev.defStart = d.start; ev.defEnd = d.end; }
+    save(); closeModal(); render(); toast('Encontro salvo.');
+  },
+  'delete-meeting': async t => {
+    const ev = curEvent(), m = ev.meetings.find(x => x.id === t.dataset.mid);
+    const n = Object.values(ev.attendance[m.id] || {}).filter(v => v > 0).length;
+    if (ev.meetings.length === 1) return toast('O evento precisa ter ao menos um encontro.', true);
+    if (!(await confirmDlg(n ? `O encontro de <b>${fmtDY(m.date)}</b> tem <b>${plural(n, 'presença registrada', 'presenças registradas')}</b>, que serão apagadas. Excluir mesmo assim?` : `Excluir o encontro de <b>${fmtDY(m.date)}</b>?`, 'Excluir encontro'))) return;
+    ev.meetings = ev.meetings.filter(x => x.id !== m.id); delete ev.attendance[m.id];
+    save(); render(); toast('Encontro excluído.');
+  },
+  'open-import': t => {
+    const evId = t.dataset.ev || '';
+    const ev = C().events.find(e => e.id === evId);
+    const kind = t.dataset.kind || (ev && isSeries(ev) && !ev.enrollments.length ? 'enroll' : 'teams');
+    const mid = ev ? (sortedMeetings(ev).find(m => isPast(m) && !hasAtt(ev, m)) || sortedMeetings(ev)[0])?.id : '';
+    openModal({ kind: 'import', size: 'md', d: { eventId: evId, kind: ev && !isSeries(ev) ? 'teams' : kind, meetingId: mid }, errors: [] });
+  },
+  'do-import': async () => {
+    const d = MODAL.d, comm = C(), ev = comm.events.find(e => e.id === d.eventId);
+    const file = $('#modal-root [data-file]')?.files?.[0];
+    const errs = [];
+    if (!ev) errs.push('Escolha o evento.');
+    if (!file) errs.push('Escolha o arquivo.');
+    if (d.kind === 'teams' && ev && !ev.meetings.find(m => m.id === d.meetingId)) errs.push('Escolha o encontro.');
+    if (errs.length) { MODAL.errors = errs; MODAL.result = null; return renderModal(); }
+    try {
+      const rows = await readTable(file);
+      let rec;
+      if (d.kind === 'teams') rec = applyAttendanceImport(comm, ev, ev.meetings.find(m => m.id === d.meetingId), teamsEntries(rows), file.name);
+      else rec = applyEnrollImport(comm, ev, enrollEntries(rows), file.name);
+      save();
+      closeModal();
+      UI.eventId = ev.id; UI.tab = 'importacoes'; render();
+      toast(`Importação concluída: ${rec.imported} importados, ${rec.created} novas pessoas, ${rec.ignored} ignorados.`);
+    } catch (e) { MODAL.errors = [e.message || 'Não foi possível ler o arquivo.']; MODAL.result = null; renderModal(); }
+  },
+  'undo-import': async t => {
+    const comm = C(), rec = comm.imports.find(i => i.id === t.dataset.id);
+    if (!(await confirmDlg(`Desfazer a importação <b>${esc(rec.file)}</b>? Somente o que ela alterou será revertido; mudanças feitas depois nos mesmos registros são preservadas.`, 'Desfazer', false))) return;
+    const r = undoImport(comm, rec); save(); render();
+    toast(`Importação desfeita: ${r.reverted} alterações revertidas${r.skipped ? `, ${r.skipped} preservadas por terem sido editadas depois` : ''}.`);
+  },
+  // Modal genérico
+  close: () => closeModal(),
+  overlay: (t, e) => { if (e.target === t) closeModal(); },
+  // Editor de encontros
+  'cal-move': t => { const [y, m] = MODAL.cal.split('-').map(Number); const d = new Date(y, m - 1 + +t.dataset.n, 1); MODAL.cal = d.getFullYear() + '-' + pad(d.getMonth() + 1); renderModal(); },
+  'cal-day': t => {
+    const iso = t.dataset.d, d = MODAL.d;
+    const same = d.meetings.filter(m => m.date === iso);
+    if (same.length) return removeDraftMeetings(same.map(m => m.id));
+    d.meetings.push({ id: 'm_' + uid(), date: iso, start: d.defStart, end: d.defEnd });
+    if (!d.startDate) d.startDate = iso;
+    MODAL.errors = []; renderModal();
+  },
+  'm-remove': t => removeDraftMeetings([t.dataset.mid]),
+  'm-add': () => {
+    const d = MODAL.d, ms = sortedMeetings(d);
+    let date = ms.length ? addDays(ms[ms.length - 1].date, 7) : (d.startDate || todayISO());
+    if (d.endDate && date > d.endDate) date = d.endDate;
+    d.meetings.push({ id: 'm_' + uid(), date, start: d.defStart, end: d.defEnd });
+    MODAL.cal = date.slice(0, 7); renderModal();
+  },
+  'apply-default': () => { const d = MODAL.d; d.meetings.forEach(m => { m.start = d.defStart; m.end = d.defEnd; }); renderModal(); toast('Horário padrão aplicado a todos os encontros.'); },
+  'toggle-repeat': () => { const r = MODAL.repeat; r.open = !r.open; if (r.open) { r.from = r.from || MODAL.d.startDate || todayISO(); r.to = r.to || MODAL.d.endDate || ''; } renderModal(); },
+  'rep-day': t => { const i = +t.dataset.i, r = MODAL.repeat; r.days = t.checked ? [...new Set([...r.days, i])] : r.days.filter(x => x !== i); renderModal(); },
+  'repeat-apply': () => {
+    const r = MODAL.repeat, d = MODAL.d;
+    if (!r.from || !r.to || r.to < r.from) return toast('Informe um período válido para repetir.', true);
+    if (!r.days.length) return toast('Escolha ao menos um dia da semana.', true);
+    let n = 0;
+    for (let x = r.from; x <= r.to; x = addDays(x, 1)) {
+      if (!r.days.includes(parseISO(x).getDay())) continue;
+      if (d.meetings.some(m => m.date === x && m.start === d.defStart)) continue;
+      d.meetings.push({ id: 'm_' + uid(), date: x, start: d.defStart, end: d.defEnd }); n++;
+    }
+    if (!d.startDate) d.startDate = r.from;
+    if (!d.endDate) d.endDate = r.to;
+    r.open = false; MODAL.cal = r.from.slice(0, 7); renderModal(); toast(plural(n, 'encontro gerado', 'encontros gerados') + '.');
+  },
+  'save-series': () => saveSeries(),
+  'save-single': () => saveSingle()
+};
+function bulkStatus(st) {
+  const ev = curEvent(); let n = 0;
+  UI.sel.forEach(pid => { const e = enrollOf(ev, pid); if (e && e.status !== st) { e.status = st; n++; } });
+  UI.sel.clear(); save(); render(); toast(`${plural(n, 'inscrito atualizado', 'inscritos atualizados')} para “${st}”.`);
+}
+
+/* ---------- Eventos de interface (delegação) ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if (!t || t.disabled) return;
+  if (t.tagName === 'INPUT' && t.type === 'checkbox') return; // tratado em change
+  const fn = A[t.dataset.a];
+  if (fn) { if (t.dataset.a !== 'overlay') e.preventDefault(); fn(t, e); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('input[type=checkbox][data-a]')) return A[t.dataset.a]?.(t, e);
+  if (t.matches('[data-kind]') && MODAL) { MODAL.d.kind = t.dataset.kind; return renderModal(); }
+  if (t.matches('[data-mc]') && MODAL) { MODAL.d[t.dataset.mc] = t.checked; return; }
+  if (t.matches('[data-m]') && MODAL) {
+    if (t.dataset.m === 'commId') { MODAL.commId = t.value; return; }
+    MODAL.d[t.dataset.m] = t.value;
+    if (t.dataset.m === 'eventId') { const ev = C().events.find(x => x.id === t.value); MODAL.d.kind = ev && isSeries(ev) && !ev.enrollments.length ? 'enroll' : 'teams'; MODAL.d.meetingId = ev ? ((sortedMeetings(ev).find(m => isPast(m) && !hasAtt(ev, m)) || sortedMeetings(ev)[0])?.id) : ''; }
+    if (t.dataset.m === 'startDate' && t.value && MODAL.kind === 'series') MODAL.cal = t.value.slice(0, 7);
+    if (t.hasAttribute('data-rerender')) renderModal();
+    return;
+  }
+  if (t.matches('[data-mm]') && MODAL) { const m = MODAL.d.meetings.find(x => x.id === t.dataset.mid); if (m) { m[t.dataset.mm] = t.value; if (t.dataset.mm === 'date' && t.value) MODAL.cal = t.value.slice(0, 7); renderModal(); } return; }
+  if (t.matches('[data-r]') && MODAL) { MODAL.repeat[t.dataset.r] = t.value; return; }
+  if (t.matches('[data-pv]') && MODAL) { MODAL.vals[t.dataset.pv] = +t.value || 0; renderModal(); return; }
+  if (t.matches('[data-gv]') && MODAL) { MODAL.vals[t.dataset.gv] = +t.value || 0; renderModal(); return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('[data-f=search]')) { UI.search = t.value; $('#cards').innerHTML = cardsHTML(); return; }
+  if (t.matches('[data-f=psearch]')) {
+    UI.psearch = t.value; const pos = t.selectionStart; render();
+    const n = $('[data-f=psearch]'); n.focus(); n.setSelectionRange(pos, pos); return;
+  }
+  if (t.matches('[data-m]') && MODAL && t.type !== 'date' && t.tagName !== 'SELECT') {
+    MODAL.d[t.dataset.m] = t.value;
+    if (t.hasAttribute('data-rerender-live')) { const pos = t.selectionStart; renderModal(); const n = $(`#modal-root [data-m="${t.dataset.m}"]`); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && MODAL && !$('#confirm-root').innerHTML) closeModal(); });
+$('#backup-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (!(await confirmDlg('Restaurar este backup substitui todos os dados atuais. Continuar?', 'Restaurar', false))) return;
+    DB = migrate(obj); UI.eventId = null; save(); render(); toast('Backup restaurado.');
+  } catch (x) { toast('Arquivo de backup inválido.', true); }
+});
+
+/* ---------- Dados de demonstração (100% fictícios) ---------- */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seedDemo() {
+  const rnd = mulberry32(20261127);
+  const db = emptyDB();
+  const T = todayISO();
+  const FIRST = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elisa', 'Fábio', 'Gabriela', 'Heitor', 'Isabela', 'João', 'Karen', 'Lucas', 'Marina', 'Nicolas', 'Olívia', 'Paulo', 'Renata', 'Sofia', 'Tiago', 'Vítor', 'Wesley', 'Yasmin', 'Beatriz', 'Caio', 'Débora', 'Eduardo', 'Fernando', 'Gustavo', 'Helena', 'Igor', 'Júlia', 'Leandro', 'Mirela', 'Natália', 'Otávio', 'Priscila', 'Rodrigo', 'Samara', 'Túlio', 'Valéria'];
+  const LAST = ['Albuquerque', 'Barros', 'Cardoso', 'Duarte', 'Esteves', 'Farias', 'Gouveia', 'Holanda', 'Jardim', 'Lacerda', 'Moura', 'Nóbrega', 'Pacheco', 'Queiroz', 'Rezende', 'Siqueira', 'Teixeira', 'Vasconcelos', 'Brandão', 'Cavalcanti'];
+  const AREAS = ['Operações', 'Redes', 'Suporte N2', 'Segurança', 'Cloud Ops', 'Dados', 'Desenvolvimento', 'Service Desk'];
+  const pickN = (arr, n) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+  const makePeople = (comm, n, offset) => {
+    const ids = [];
+    for (let i = 0; i < n; i++) {
+      const f = FIRST[(i + offset) % FIRST.length], l = LAST[(i * 7 + offset) % LAST.length];
+      const p = getOrCreatePerson(comm, { email: `${stripAcc(f).toLowerCase()}.${stripAcc(l).toLowerCase()}@exemplo.com`, name: `${f} ${l}`, area: AREAS[(i * 3 + offset) % AREAS.length] });
+      ids.push(p.id);
+    }
+    return ids;
+  };
+  const weekly = (start, days, count) => { const out = []; let x = start; while (out.length < count) { if (days.includes(parseISO(x).getDay())) out.push(x); x = addDays(x, 1); } return out; };
+  const series = (comm, type, name, facilitator, dates, s, e) => {
+    const ev = normalizeEvent({ id: 'e_' + uid(), type, name, facilitator, startDate: dates[0], endDate: dates[dates.length - 1], defStart: s, defEnd: e, meetings: dates.map(d => ({ id: 'm_' + uid(), date: d, start: s, end: e })) });
+    comm.events.push(ev); return ev;
+  };
+  const single = (comm, type, name, theme, facilitator, date, s, e, extra = {}) => {
+    const ev = normalizeEvent({ id: 'e_' + uid(), type, name, theme, facilitator, startDate: date, endDate: date, defStart: s, defEnd: e, meetings: [{ id: 'm_' + uid(), date, start: s, end: e }], ...extra });
+    comm.events.push(ev); return ev;
+  };
+  const enroll = (ev, ids, selCount) => ids.forEach((pid, i) => ev.enrollments.push({ personId: pid, status: ev.type === 'jornada' && i < (selCount ?? 0) ? 'Selecionado' : 'Inscrito' }));
+  const fill = (ev, ids, skip = []) => {
+    const rel = {}; ids.forEach(pid => rel[pid] = 0.35 + rnd() * 0.65);
+    sortedMeetings(ev).forEach((m, i) => {
+      if (!isPast(m) || skip.includes(i)) return;
+      const a = ev.attendance[m.id] = ev.attendance[m.id] || {}, dur = durOf(m);
+      ids.forEach(pid => { const r = rnd(); if (r < rel[pid]) a[pid] = Math.round(dur * (0.8 + rnd() * 0.2)); else if (r < rel[pid] + 0.12) a[pid] = Math.round(dur * (0.25 + rnd() * 0.4)); });
+    });
+  };
+  const teamsFor = (comm, ev, m, ids, file, when) => {
+    const dur = durOf(m);
+    const entries = ids.map(pid => { const p = comm.people[pid]; const r = rnd(); return { email: p.email, name: p.name, area: p.area, minutes: Math.round(dur * (r < 0.82 ? 0.8 + rnd() * 0.2 : 0.2 + rnd() * 0.45)) }; });
+    const rec = applyAttendanceImport(comm, ev, m, { entries, ignored: Math.floor(rnd() * 3) }, file);
+    rec.at = when; return rec;
+  };
+  const at = (d, h) => new Date(d + 'T' + h + ':00').toISOString();
+
+  /* ---- Comunidade Infra ---- */
+  const infra = newCommunity(db, 'Infra');
+  const ip = makePeople(infra, 40, 0);
+  const redes = series(infra, 'capacitacao', 'Fundamentos de Redes TCP/IP', 'Marcos Vilela', weekly(addDays(T, -24), [2, 4], 10), '19:00', '21:00');
+  enroll(redes, ip.slice(0, 18)); fill(redes, ip.slice(0, 18), [7]);
+  const ms0 = sortedMeetings(redes);
+  if (ms0[2] && isPast(ms0[2])) (redes.attendance[ms0[2].id] = redes.attendance[ms0[2].id] || {})[ip[30]] = 115; // presença sem inscrição
+  if (ms0[6] && isPast(ms0[6])) teamsFor(infra, redes, ms0[6], ip.slice(0, 15), 'Relatorio_presenca_Redes_encontro7.csv', at(ms0[6].date, '22:10'));
+  const linux = series(infra, 'capacitacao', 'Linux para Operações', 'Patrícia Leme', weekly(addDays(T, -75), [3], 6), '18:30', '20:30');
+  enroll(linux, ip.slice(12, 26)); fill(linux, ip.slice(12, 26));
+  const seg = series(infra, 'jornada', 'Jornada Segurança de Perímetro', 'Renato Azevedo', weekly(addDays(T, -40), [1], 10), '19:00', '20:30');
+  const segIds = ip.slice(4, 26); enroll(seg, segIds, 12); fill(seg, segIds.slice(0, 12)); fill(seg, segIds.slice(12, 14), [0, 1, 2]);
+  single(infra, 'meetup', 'Observabilidade na prática', 'Métricas, logs e traces em ambientes híbridos: como montar painéis úteis para a operação sem excesso de alertas.', 'Cláudia Brandão', addDays(T, -12), '19:00', '20:30');
+  const obs = infra.events[infra.events.length - 1];
+  teamsFor(infra, obs, obs.meetings[0], pickN(ip, 26), 'Teams_Observabilidade_presenca.xlsx', at(obs.meetings[0].date, '21:05'));
+  single(infra, 'meetup', 'Automação com Ansible no dia a dia', 'Playbooks para tarefas repetitivas de servidores, inventário dinâmico e boas práticas de versionamento.', 'Otávio Prado', addDays(T, 9), '18:30', '19:30');
+  single(infra, 'onboarding', 'Boas-vindas à Comunidade de Infra', 'Como a comunidade funciona, canais, trilhas de estudo e como propor temas.', 'Lívia Sales', addDays(T, -20), '12:00', '13:00', { manualTotal: 14 });
+  const fn = single(infra, 'forum', 'Fórum InfraSeg — novembro', 'Pauta: resultados das jornadas, tech radar de infraestrutura e próximos encontros.', 'Lívia Sales · Renato Azevedo', addDays(T, -6), '16:00', '17:00');
+  teamsFor(infra, fn, fn.meetings[0], pickN(ip, 31), 'Forum_InfraSeg_nov_attendance.csv', at(fn.meetings[0].date, '17:20'));
+  single(infra, 'forum', 'Fórum InfraSeg — outubro', 'Encontro mensal da comunidade.', 'Lívia Sales', addDays(T, -36), '16:00', '17:00', { cancelled: true });
+
+  /* ---- Comunidade Cloud ---- */
+  const cloud = newCommunity(db, 'Cloud');
+  const cp = makePeople(cloud, 36, 11);
+  const az = series(cloud, 'capacitacao', 'Azure Fundamentals (AZ-900)', 'Gabriel Moreira', weekly(addDays(T, -17), [2, 4], 8), '19:00', '20:30');
+  enroll(az, cp.slice(0, 20)); fill(az, cp.slice(0, 20));
+  const msA = sortedMeetings(az).filter(isPast);
+  if (msA.length > 1) teamsFor(cloud, az, msA[msA.length - 1], cp.slice(0, 17), 'Relatorio_AZ900_aula.csv', at(msA[msA.length - 1].date, '21:00'));
+  series(cloud, 'capacitacao', 'Terraform Essencial', 'Sérgio Lima', weekly(addDays(T, 11), [3], 6), '19:00', '21:00');
+  const k8s = series(cloud, 'jornada', 'Jornada Kubernetes na Nuvem', 'Aline Figueiredo', weekly(addDays(T, -14), [3], 8), '19:00', '20:30');
+  enroll(k8s, cp.slice(8, 24), 0);
+  single(cloud, 'meetup', 'FinOps: custos sob controle', 'Tags, orçamentos e relatórios para dar visibilidade de custos de nuvem aos times de projeto.', 'Débora Nunes', addDays(T, -9), '18:00', '19:00');
+  const fo = cloud.events[cloud.events.length - 1];
+  teamsFor(cloud, fo, fo.meetings[0], pickN(cp, 22), 'FinOps_meetup_presenca.csv', at(fo.meetings[0].date, '19:15'));
+  const ob = single(cloud, 'onboarding', 'Onboarding Cloud — turma 4', 'Apresentação da comunidade e das trilhas de certificação.', 'Aline Figueiredo', addDays(T, -3), '12:00', '12:45');
+  teamsFor(cloud, ob, ob.meetings[0], pickN(cp, 9), 'Onboarding_turma4.csv', at(ob.meetings[0].date, '13:00'));
+  single(cloud, 'forum', 'Fórum Cloud — dezembro', 'Pauta: balanço do ano, metas de certificação e calendário de jornadas.', 'Comitê da comunidade', addDays(T, 13), '16:00', '17:00');
+
+  db.activeId = infra.id;
+  return db;
+}
+
+/* ---------- Início ---------- */
+load();
+render();
+</script>
+</body>
+</html>

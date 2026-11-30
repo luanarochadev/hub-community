@@ -1,0 +1,16 @@
+# Postgres local para testar o dialeto Postgres:
+#   docker compose up -d
+#   BANCO_URL=postgres://hub:hub@localhost:5432/community_hub  (no .env.local)
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: hub
+      POSTGRES_DB: community_hub
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+volumes:
+  dados-postgres:
