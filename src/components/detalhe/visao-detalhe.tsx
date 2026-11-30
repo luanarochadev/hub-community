@@ -17,6 +17,7 @@ import { sugestaoImportacao } from '@/components/modais/modal-importacao';
 import { AbaEncontros } from './aba-encontros';
 import { AbaImportacoes } from './aba-importacoes';
 import { AbaParticipantes } from './aba-participantes';
+import { PanoramaEncontros } from './panorama-encontros';
 import { TIPOS } from '@/lib/dominio/constantes';
 import { contagemResultados, ehSerie, encontrosOrdenados, estatisticasEvento, foraDaLista, idsPresentes, statusEvento, temPresenca, temTotalManual, type FiltroParticipante } from '@/lib/dominio/regras';
 import type { Comunidade, Configuracoes, Evento } from '@/lib/dominio/tipos';
@@ -124,6 +125,8 @@ export function VisaoDetalhe({ comunidade, configuracoes, eventoId }: { comunida
       <Alertas ev={ev} comunidade={comunidade} verFiltro={verFiltro} trocarAba={trocarAba} abrirImportacao={abrirImportacao}
         abrirInscrito={() => setModal({ tipo: 'inscrito', eventoId: ev.id })}
         selecionarTodos={() => { setSelecionados(new Set(ev.inscricoes.map((i) => i.pessoaId))); verFiltro('todos'); }} />
+
+      {serie && <PanoramaEncontros ev={ev} configuracoes={configuracoes} />}
 
       <Tabs value={aba} onValueChange={(v) => trocarAba(v as Aba)} className="gap-[18px]">
         <TabsList variant="line" className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b p-0">

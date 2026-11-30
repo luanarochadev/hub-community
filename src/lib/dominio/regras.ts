@@ -292,3 +292,34 @@ export function validarConfiguracoes(c: Configuracoes) {
   if (!(c.faltasRecorrentes >= 2)) erros.push('Faltas recorrentes: mínimo 2.');
   return erros;
 }
+
+/* ---------- Panorama por dia ---------- */
+export type NivelPanorama = 'alto' | 'medio' | 'baixo' | 'nulo' | 'futuro' | 'semRegistro';
+
+/** Para cada encontro: % do tempo previsto assistido pela base (minutos limitados à duração),
+    quantos participaram (> 0 min) e se o relatório parece mais curto que a carga prevista. */
+export function panoramaEncontros(ev: Evento, cfg: Configuracoes) {
+  const ids = idsContabilizados(ev);
+  return encontrosOrdenados(ev).map((e) => {
+    const dur = duracao(e), mapa = ev.presencas[e.id] ?? {};
+    let soma = 0, participaram = 0, presentes = 0, parciais = 0;
+    ids.forEach((pid) => {
+      const min = mapa[pid] ?? 0;
+      if (min > 0) participaram++;
+      soma += Math.min(min, dur);
+      const s = classificarMinutos(min, dur, cfg);
+      if (s === 'presente') presentes++;
+      else if (s === 'parcial') parciais++;
+    });
+    const pct = ids.length && dur ? (soma / (ids.length * dur)) * 100 : 0;
+    const maior = Math.max(0, ...Object.values(mapa));
+    const registrado = temPresenca(ev, e);
+    const nivel: NivelPanorama = !jaPassou(e) ? 'futuro' : !registrado ? 'semRegistro'
+      : pct === 0 ? 'nulo' : pct >= cfg.percentualPresenca ? 'alto' : pct >= 10 ? 'medio' : 'baixo';
+    return {
+      encontro: e, duracao: dur, base: ids.length, participaram, presentes, parciais, pct, nivel,
+      /** Maior permanência registrada, quando bem abaixo da carga prevista (relatório curto). */
+      duracaoRegistrada: registrado && dur && maior < dur * 0.5 ? maior : null,
+    };
+  });
+}
