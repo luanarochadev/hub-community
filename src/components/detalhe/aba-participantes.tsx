@@ -15,7 +15,8 @@ import { ehSerie, encontrosOrdenados, linhasParticipantes, type FiltroParticipan
 import type { Comunidade, Configuracoes, Evento, ResultadoInscricao, StatusInscricao } from '@/lib/dominio/tipos';
 import { duracao, formatarData, formatarDuracao, iniciais, normalizarTexto, plural } from '@/lib/dominio/utilidades';
 
-const COLUNAS = 'grid grid-cols-[24px_minmax(180px,1.4fr)_minmax(84px,.6fr)_52px_minmax(104px,.8fr)_minmax(250px,2fr)_40px_124px_auto] items-center gap-3';
+/* A coluna de presença tem a largura exata dos chips (--presenca); o espaço que sobra vai para participante e área. */
+const COLUNAS = 'grid grid-cols-[24px_minmax(200px,2fr)_minmax(110px,1fr)_56px_minmax(120px,1fr)_var(--presenca)_52px_124px_188px] items-center gap-3';
 
 function SeloLinha({ ev, l }: { ev: Evento; l: LinhaParticipante }) {
   if (l.fora) return <Badge variant="info">Fora da lista</Badge>;
@@ -47,6 +48,7 @@ export function AbaParticipantes({
   const linhas = linhasParticipantes(ev, comunidade.pessoas, cfg);
   const encontros = encontrosOrdenados(ev);
   const durUnico = duracao(encontros[0] ?? { inicio: '', fim: '' }) || 1;
+  const larguraPresenca = Math.max(150, encontros.length * 22 + Math.max(0, encontros.length - 1) * 3);
 
   const filtros: [FiltroParticipante, string][] = serie
     ? [['todos', 'Todos'], ['atingiu', 'Atingiu'], ['baixa', 'Baixa frequência'], ['nunca', 'Nunca compareceram'],
@@ -129,10 +131,10 @@ export function AbaParticipantes({
       )}
 
       <div className="overflow-x-auto pb-1.5">
-        <div className="flex min-w-[1080px] flex-col gap-2">
+        <div className="flex min-w-[1080px] flex-col gap-2" style={{ '--presenca': `${larguraPresenca}px` } as React.CSSProperties}>
           <div className={cn(COLUNAS, 'px-3.5 py-0.5 text-[11px] font-bold tracking-[0.06em] text-muted-foreground uppercase')}>
             <span>{jornada && <Checkbox aria-label="Marcar todos visíveis" checked={marcaveis.length > 0 && marcaveis.every((l) => selecionados.has(l.pessoaId))} onCheckedChange={(v) => alternarTodos(v === true)} />}</span>
-            <span>Participante</span><span>Área</span><span>Tempo</span><span>Frequência</span><span>Presença por encontro</span><span>Faltas</span><span>Status</span><span />
+            <span>Participante</span><span>Área</span><span>Tempo</span><span>Frequência</span><span>Presença por encontro</span><span className="text-center">Faltas</span><span>Status</span><span />
           </div>
           {visiveis.length ? visiveis.map((l) => {
             const s = l.estat;
@@ -149,13 +151,13 @@ export function AbaParticipantes({
                 {serie
                   ? <BarraFrequencia valor={s.frequencia} meta={cfg.percentualAprovacao} baixa={s.frequencia != null && s.frequencia < cfg.percentualAprovacao} />
                   : <BarraFrequencia valor={(s.totalMinutos / durUnico) * 100} meta={cfg.percentualPresenca} />}
-                <div className="flex flex-wrap gap-[3px]">
+                <div className="flex gap-[3px]">
                   {s.passos.map((p) => (
                     <ChipPresenca key={p.encontro.id} status={p.status}
                       titulo={`${formatarData(p.encontro.data)} · ${p.status === 'futuro' ? 'futuro' : `${Math.round(p.minutos)} de ${duracao(p.encontro)} min`}`} />
                   ))}
                 </div>
-                <span className="font-bold">{s.faltas}</span>
+                <span className="text-center font-bold">{s.faltas}</span>
                 <span><SeloLinha ev={ev} l={l} /></span>
                 <div className="flex justify-end gap-1">
                   {l.fora && <Button size="xs" disabled={pendente} onClick={() => executar(() => inscreverForaDaLista(ev.id, [l.pessoaId]))}>+ Inscrever</Button>}
