@@ -17,6 +17,8 @@ import { duracao, formatarData, formatarDuracao, iniciais, normalizarTexto, plur
 
 /* A coluna de presença tem a largura exata dos chips (--presenca); o espaço que sobra vai para participante e área. */
 const COLUNAS = 'grid grid-cols-[24px_minmax(200px,2fr)_minmax(110px,1fr)_56px_minmax(120px,1fr)_var(--presenca)_52px_124px_188px] items-center gap-3';
+/** Soma das larguras mínimas das demais colunas + 8 espaços de 12px + padding e borda da linha. */
+const LARGURA_MINIMA = 24 + 200 + 110 + 56 + 120 + 52 + 124 + 188 + 8 * 12 + 2 * 14 + 2;
 
 function SeloLinha({ ev, l }: { ev: Evento; l: LinhaParticipante }) {
   if (l.fora) return <Badge variant="info">Fora da lista</Badge>;
@@ -131,7 +133,7 @@ export function AbaParticipantes({
       )}
 
       <div className="overflow-x-auto pb-1.5">
-        <div className="flex min-w-[1080px] flex-col gap-2" style={{ '--presenca': `${larguraPresenca}px` } as React.CSSProperties}>
+        <div className="flex flex-col gap-2" style={{ '--presenca': `${larguraPresenca}px`, minWidth: LARGURA_MINIMA + larguraPresenca } as React.CSSProperties}>
           <div className={cn(COLUNAS, 'px-3.5 py-0.5 text-[11px] font-bold tracking-[0.06em] text-muted-foreground uppercase')}>
             <span>{jornada && <Checkbox aria-label="Marcar todos visíveis" checked={marcaveis.length > 0 && marcaveis.every((l) => selecionados.has(l.pessoaId))} onCheckedChange={(v) => alternarTodos(v === true)} />}</span>
             <span>Participante</span><span>Área</span><span>Tempo</span><span>Frequência</span><span>Presença por encontro</span><span className="text-center">Faltas</span><span>Status</span><span />
