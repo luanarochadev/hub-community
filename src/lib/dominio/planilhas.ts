@@ -185,3 +185,28 @@ export function entradasInscritos(linhas: Tabela): { entradas: EntradaInscrito[]
   }
   return { entradas: saida, ignorados };
 }
+
+/** Datas (AAAA-MM-DD) que podem estar no nome do arquivo ou no início do relatório (ex.: "Hora de início",
+    "Start time"). Datas ambíguas (11/12) geram as duas leituras; quem decide é o encontro que existir. */
+export function datasCandidatas(nomeArquivo: string, linhas: Tabela): string[] {
+  const textos = [nomeArquivo, ...linhas.slice(0, 25).flat().map(String)];
+  const datas = new Set<string>();
+  const add = (a: number, m: number, d: number) => {
+    if (a < 100) a += 2000;
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31 && a >= 2000 && a <= 2100) datas.add(`${a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+  };
+  for (const t of textos) {
+    for (const [, a, m, d] of t.matchAll(/(\d{4})[-_./](\d{1,2})[-_./](\d{1,2})/g)) add(+a, +m, +d);
+    for (const [, x, y, a] of t.matchAll(/(?<!\d)(\d{1,2})[-_./](\d{1,2})[-_./](\d{4}|\d{2})(?!\d)/g)) { add(+a, +y, +x); add(+a, +x, +y); }
+  }
+  // Só no nome do arquivo: dia/mês sem ano ("Presença 17-11.csv") vira "MM-DD".
+  for (const [, d, m] of nomeArquivo.replace(/\.[a-z0-9]+$/i, '').matchAll(/(?<!\d|\d[-_./])(\d{1,2})[-_.](\d{1,2})(?!\d|[-_./]\d)/g))
+    if (+m >= 1 && +m <= 12 && +d >= 1 && +d <= 31) datas.add(`${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+  return [...datas];
+}
+
+/** O encontro cuja data aparece nas candidatas (data completa ou só "MM-DD"), se houver exatamente um. */
+export function encontroPorData<T extends { id: string; data: string }>(encontros: T[], candidatas: string[]) {
+  const achados = encontros.filter((e) => candidatas.some((c) => c === e.data || c === e.data.slice(5)));
+  return achados.length === 1 ? achados[0] : undefined;
+}
