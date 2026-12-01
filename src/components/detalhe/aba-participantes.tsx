@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { BadgeCheck, Check, Eraser, LayoutGrid, Plus, Trash2, UserMinus, X } from 'lucide-react';
+import { BadgeCheck, Check, Download, Eraser, LayoutGrid, Plus, Trash2, UserMinus, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { alterarStatusInscricoes, definirResultadoInscricoes, inscreverForaDaLista, removerParticipante } from '@/acoes/participantes';
 import { cn } from '@/lib/utils';
@@ -12,28 +12,70 @@ import { useConfirmar } from '@/components/comum/confirmacao';
 import { Avatar, BarraFrequencia, Busca, ChipPresenca, LegendaPresenca, PilulaFiltro, Vazio } from '@/components/comum/visuais';
 import type { ModalEventoAberto } from '@/components/modais/modais-evento';
 import { ehSerie, encontrosOrdenados, linhasParticipantes, type FiltroParticipante, type LinhaParticipante } from '@/lib/dominio/regras';
-import type { Comunidade, Configuracoes, Evento, ResultadoInscricao, StatusInscricao } from '@/lib/dominio/tipos';
-import { duracao, formatarData, formatarDuracao, iniciais, normalizarTexto, plural } from '@/lib/dominio/utilidades';
+import type { Comunidade, Configuracoes, Encontro, Evento, ResultadoInscricao, StatusInscricao } from '@/lib/dominio/tipos';
+import { duracao, formatarData, formatarDataAno, formatarDuracao, hojeISO, iniciais, normalizarTexto, plural, semAcentos } from '@/lib/dominio/utilidades';
 
 /* A coluna de presença tem a largura exata dos chips (--presenca); o espaço que sobra vai para participante e área. */
 const COLUNAS = 'grid grid-cols-[24px_minmax(200px,2fr)_minmax(110px,1fr)_56px_minmax(120px,1fr)_var(--presenca)_52px_124px_188px] items-center gap-3';
 /** Soma das larguras mínimas das demais colunas + 8 espaços de 12px + padding e borda da linha. */
 const LARGURA_MINIMA = 24 + 200 + 110 + 56 + 120 + 52 + 124 + 188 + 8 * 12 + 2 * 14 + 2;
 
-function SeloLinha({ ev, l }: { ev: Evento; l: LinhaParticipante }) {
-  if (l.fora) return <Badge variant="info">Fora da lista</Badge>;
+type VarianteSelo = 'info' | 'ok' | 'destructive' | 'neutro' | 'tracejado' | 'alerta';
+
+/** Status da linha (o mesmo texto vai para a tela e para a exportação). */
+function statusLinha(ev: Evento, l: LinhaParticipante): { texto: string; variante: VarianteSelo; icone?: React.ReactNode } {
+  if (l.fora) return { texto: 'Fora da lista', variante: 'info' };
   // Resultado definido pela coordenação tem prioridade sobre o status calculado.
-  if (l.resultado === 'aprovado') return <Badge variant="ok"><BadgeCheck /> Aprovado</Badge>;
-  if (l.resultado === 'reprovado') return <Badge variant="destructive"><X /> Reprovado</Badge>;
-  if (l.resultado === 'desistente') return <Badge variant="neutro"><UserMinus /> Desistente</Badge>;
-  if (ev.tipo === 'jornada' && l.status !== 'Selecionado') return <Badge variant="tracejado">Não selecionado</Badge>;
-  if (!ehSerie(ev)) return l.estat.presentes ? <Badge variant="ok">Presença válida</Badge> : <Badge variant="alerta">Parcial</Badge>;
-  if (l.estat.realizados === 0) return <Badge variant="tracejado">Aguardando início</Badge>;
-  if (l.estat.atingiu) return <Badge variant="ok">Atingiu</Badge>;
-  if (l.estat.emAndamento) return <Badge variant="info">Em andamento</Badge>;
-  if (l.estat.presentes > 0) return <Badge variant="alerta">Baixa frequência</Badge>;
-  return <Badge variant="neutro">Nunca compareceu</Badge>;
+  if (l.resultado === 'aprovado') return { texto: 'Aprovado', variante: 'ok', icone: <BadgeCheck /> };
+  if (l.resultado === 'reprovado') return { texto: 'Reprovado', variante: 'destructive', icone: <X /> };
+  if (l.resultado === 'desistente') return { texto: 'Desistente', variante: 'neutro', icone: <UserMinus /> };
+  if (ev.tipo === 'jornada' && l.status !== 'Selecionado') return { texto: 'Não selecionado', variante: 'tracejado' };
+  if (!ehSerie(ev)) return l.estat.presentes ? { texto: 'Presença válida', variante: 'ok' } : { texto: 'Parcial', variante: 'alerta' };
+  if (l.estat.realizados === 0) return { texto: 'Aguardando início', variante: 'tracejado' };
+  if (l.estat.atingiu) return { texto: 'Atingiu', variante: 'ok' };
+  if (l.estat.emAndamento) return { texto: 'Em andamento', variante: 'info' };
+  if (l.estat.presentes > 0) return { texto: 'Baixa frequência', variante: 'alerta' };
+  return { texto: 'Nunca compareceu', variante: 'neutro' };
 }
+
+function SeloLinha({ ev, l }: { ev: Evento; l: LinhaParticipante }) {
+  const s = statusLinha(ev, l);
+  return <Badge variant={s.variante}>{s.icone} {s.texto}</Badge>;
+}
+
+const TEXTO_PRESENCA = { presente: 'Presente', parcial: 'Parcial', falta: 'Falta', futuro: '' } as const;
+
+/** Baixa um CSV (separado por ";" e com BOM, para o Excel em português abrir certo) com as linhas visíveis. */
+function exportarCsv(ev: Evento, linhas: LinhaParticipante[], encontros: Encontro[], durUnico: number) {
+  const serie = ehSerie(ev);
+  const cabecalho = [
+    'Nome', 'E-mail', 'Área', ...(serie ? ['Inscrição'] : []), 'Tempo total (min)', 'Tempo total', 'Frequência (%)',
+    ...encontros.flatMap((m) => [`${formatarDataAno(m.data)} – situação`, `${formatarDataAno(m.data)} – minutos`]),
+    'Faltas', 'Status',
+  ];
+  const dados = linhas.map((l) => {
+    const s = l.estat;
+    const freq = serie ? s.frequencia : (s.totalMinutos / durUnico) * 100;
+    return [
+      l.pessoa.nome, l.pessoa.email, l.pessoa.area, ...(serie ? [l.fora ? 'Fora da lista' : l.status ?? ''] : []),
+      Math.round(s.totalMinutos), formatarDuracao(s.totalMinutos), freq == null ? '' : Math.round(freq),
+      ...s.passos.flatMap((p) => [TEXTO_PRESENCA[p.status], p.status === 'futuro' ? '' : Math.round(p.minutos)]),
+      s.faltas, statusLinha(ev, l).texto,
+    ];
+  });
+  const celula = (v: string | number) => {
+    const t = String(v ?? '');
+    return /[";\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  };
+  const csv = '\ufeff' + [cabecalho, ...dados].map((r) => r.map(celula).join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `presenca-${nomeArquivo(ev.nome)}-${hojeISO()}.csv` });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+const nomeArquivo = (s: string) => semAcentos(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'evento';
 
 export function AbaParticipantes({
   ev, comunidade, configuracoes: cfg, filtro, setFiltro, selecionados, setSelecionados, abrirModal,
@@ -104,6 +146,10 @@ export function AbaParticipantes({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Busca rotulo="Buscar participante" placeholder="Nome, e-mail ou área" valor={busca} aoMudar={setBusca} />
+          <Button variant="outline" disabled={!visiveis.length} title="Baixa um CSV com as linhas exibidas (respeita filtro e busca)"
+            onClick={() => { exportarCsv(ev, visiveis, encontros, durUnico); toast(`${plural(visiveis.length, 'linha exportada', 'linhas exportadas')}.`); }}>
+            <Download /> Exportar
+          </Button>
           {serie
             ? <Button onClick={() => abrirModal({ tipo: 'inscrito', eventoId: ev.id })}><Plus /> Adicionar inscrito</Button>
             : <Button variant="outline" disabled={!encontros[0]} onClick={() => abrirModal({ tipo: 'presencasEncontro', eventoId: ev.id, encontroId: encontros[0].id })}><LayoutGrid /> Editar presenças</Button>}
