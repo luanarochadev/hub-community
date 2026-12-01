@@ -4,7 +4,9 @@
 Trazer em lote a **lista de inscritos** e o **relatório de presença do Teams**, sem duplicar pessoas e com possibilidade de desfazer.
 
 ## Como usar
-- **Importar planilha** (tela da comunidade, topo do evento ou alertas/encontros) → escolher evento → tipo (inscritos só em série) → encontro (Teams) → arquivo → **Importar**.
+- **Importar planilha** (tela da comunidade, topo do evento ou alertas/encontros) → escolher evento → tipo (inscritos só em série) → encontro (Teams) → arquivo(s) → **Importar**.
+- Dá para escolher **vários arquivos** de uma vez (ou em mais de uma seleção; eles se somam à lista). No Teams, cada arquivo vai para um encontro: o encontro é sugerido pela data no nome do arquivo (`2026-11-17`, `17-11-2026`, `17.11`) ou no início do relatório ("Hora de início"/"Start time"); sem data, vão para os próximos encontros realizados sem presença. Cada arquivo tem seu seletor de encontro para conferir.
+- Cada arquivo vira uma importação separada (pode ser desfeita sozinha). Dois arquivos para o mesmo encontro são bloqueados. Se algum falhar, os outros são importados e o modal fica aberto mostrando o erro de cada um.
 - Depois de importar, abre a aba **Importações** do evento: arquivo, data, encontro, importados / novas pessoas / ignorados e **Desfazer**.
 
 ## Formatos aceitos
@@ -22,9 +24,10 @@ Trazer em lote a **lista de inscritos** e o **relatório de presença do Teams**
 - **Desfazer** reverte só o que a importação alterou; se o registro foi editado depois, ele é **preservado** e contado no aviso. Pessoas criadas pela importação são removidas se ficaram sem vínculo.
 
 ## Onde está no código
-- Leitura: `src/lib/dominio/planilhas.ts` (`lerTabela`, `entradasTeams`, `entradasInscritos`, `interpretarDuracao`)
+- Leitura: `src/lib/dominio/planilhas.ts` (`lerTabela`, `entradasTeams`, `entradasInscritos`, `interpretarDuracao`, `datasCandidatas`, `encontroPorData`)
 - Ações: `importarPlanilha`, `desfazerImportacao` em `src/acoes/importacoes.ts`
 - Telas: `src/components/modais/modal-importacao.tsx`, `src/components/detalhe/aba-importacoes.tsx`
 
 ## Histórico
 - 2026-11-27 — Primeira versão; correção da aba Importações abrir após importar.
+- 2026-12-01 — Importação de vários arquivos de uma vez, com encontro sugerido pela data.
