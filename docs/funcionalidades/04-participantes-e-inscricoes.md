@@ -6,6 +6,7 @@ Gerenciar quem está inscrito em cada evento em série e acompanhar a frequênci
 ## Como usar
 - Aba **Participantes**: uma linha por pessoa com área, tempo total, barra de frequência (com marcador da meta), presença por encontro (P / ½ / · / futuro), faltas e status.
 - **Adicionar inscrito**: busca pelo e-mail; se a pessoa já existe na comunidade, reaproveita o cadastro (mostra o card verde); senão pede nome e área. Na jornada, escolhe Inscrito/Selecionado.
+- **Exportar**: baixa um CSV (`;`, UTF-8 com BOM, abre direto no Excel) com as linhas exibidas — respeita filtro e busca. Colunas: nome, e-mail, área, inscrição, tempo total (min e formatado), frequência %, situação e minutos de cada encontro, faltas e status.
 - **Busca** por nome, e-mail ou área. **Remover** (lixeira) tira a pessoa deste evento.
 - **Fora da lista**: quem tem presença mas não está inscrito aparece com "+ Inscrever"; o alerta do topo permite inscrever todos.
 - **Jornada — ações em massa**: marcar linhas (ou "marcar todos visíveis" no cabeçalho) e usar a barra violeta:
@@ -35,3 +36,4 @@ Jornada também: **Aprovados · Reprovados · Desistentes**. Encontro único: To
 ## Histórico
 - 2026-11-27 — Primeira versão.
 - 2026-11-27 — Resultado da jornada (filtros e status), desistentes fora da base; correção na marcação múltipla.
+- 2026-12-01 — Exportação da lista de presença (CSV).

@@ -16,6 +16,7 @@ Definidos em `TIPOS` (`src/lib/dominio/constantes.ts`); `serie: true` = capacita
 
 ## Como usar
 - Tela da comunidade: pílulas de categoria (com contagem), busca por nome/facilitador/tema, **+ Novo …** e **Importar planilha**. A categoria fica na URL (`?categoria=jornada`).
+- **Período**: filtro de mês e ano pela **data de início** do evento (só aparecem meses/anos que têm eventos; o mês pode ser usado sozinho, para qualquer ano). As contagens das pílulas respeitam o período; o **×** limpa.
 - Cartão de evento em série: faixa de encontros (■ realizado com presença · ▨ realizado sem presença · ⬚ futuro), datas compactas, inscritos, selecionados (jornada) e anel de participação.
 - Cartão de encontro único: data/hora, responsável, participantes e a origem ("via Teams" ou "informado manualmente").
 - Detalhe (`/comunidades/[id]/eventos/[eventoId]`): topo escuro com indicadores, **Editar**, **Importar planilha**, **Excluir**, alertas e abas (Participantes, Encontros e frequência, Importações — aba na URL `?aba=`).
@@ -48,3 +49,4 @@ Nome*, tema/pauta, data*, início, término, responsável, total manual de parti
 
 ## Histórico
 - 2026-11-27 — Primeira versão.
+- 2026-12-01 — Filtro de mês/ano pela data de início.
